@@ -50,6 +50,8 @@ Then, inside Claude Code:
 |---|---|
 | `/prd` → `/wbs` → `/tasks` → `/next` | `/codedoc` → `/prd` → `/wbs` → `/tasks` → `/next` |
 
+**Short session?** After `/tasks`, use `/next-engineer --limit=1` (Codex: `$next-engineer --limit=1`) to run just the engineering step for one ready task. A successful build stops at the handoff, so testing or review can wait for another session. The limit counts tasks. Time and token usage still depend on the work each task requires.
+
 Already have a PRD or WBS? Convert it once with `/prd import <file>`, then `/wbs import <file>` (one combined `PRD & WBS.md` works too: pass it to both). Your originals are left untouched, and `init` lists any it finds. After that, agents read only `docs/prd.md` and `docs/wbs.md`, so the import doesn't cost extra tokens on later runs.
 
 `init` never overwrites your files. If the project already has an `AGENTS.md` or `CLAUDE.md`, it only appends the lines that connect the workflow.
@@ -184,7 +186,8 @@ Created as the work goes on: `code-doc.md` (the code map) and `test-doc.md` (tes
 ## Tips for keeping usage low
 
 - Check the board with `npx prd-harness status` in your terminal instead of `/status` when you only need the numbers.
-- Work one task at a time with `/next`; parallel sessions use your limits proportionally faster. Use `/loop 30m /next` only when there's a queue of ready tasks — each run reads the board even when there's nothing to do.
+- Use `/next` when you want one task built, checked and merged in the same run. A high-risk task can involve an engineer, tester, security agent and reviewer, plus any fix round. For a shorter session, pick one [role command](#running-a-single-role) with `--limit=1`.
+- Run sessions sequentially when pacing your usage. Use `/loop 30m /next` only when there's a queue of ready tasks. Each run reads the board even when there's nothing to do.
 - Keep `code-doc.md` current. If it falls behind, run `/codedoc` instead of letting each agent search the code.
 - Let `/tasks` label risk honestly: most tasks should be `normal`, not `high`.
 
