@@ -1,0 +1,30 @@
+# Tests
+
+This package has no automated tests yet. Checks so far were manual: `init` run against temporary folders.
+
+## How to Run
+- All tests: none yet
+- Manual check: `node bin/cli.js init <empty folder> --agent=codex,cursor [--force]`
+
+## Test Cases
+| Case | Covers (task / requirement) | Type | Location or steps | Last result |
+|---|---|---|---|---|
+| `init --agent=codex` writes subagents and skills | `bin/adapters.js` `adapterFiles` | manual | init into an empty folder, check `.codex/agents/`, `.agents/skills/` | passed 2026-11-05 |
+| Codex model prompt saves and reuses answers | `bin/cli.js` `askCodexModels`, `saveCodexModels` | manual | run init with typed answers, re-run with `--force`, check `local.md` and `model =` lines | passed 2026-11-05 |
+| `--force` keeps a same-named file the project wrote | `bin/cli.js` `isKitFile` | manual | edit a generated skill/agent file, re-run with `--force` | passed 2026-11-05 |
+| `scripts/update-security-audit.js` refreshes the vendored skill | maintainer script | manual | `node scripts/update-security-audit.js`: no diff when already current | passed 2026-11-05 (default branch only; a pinned full hash was not tried) |
+| `init --update-skills` | `bin/update-skill.js`, `bin/cli.js` | manual | init with the flag into an empty folder: skill matches the bundled copy, `.agents/skills` copy too; a bad repo URL aborts with nothing written | passed 2026-11-05 |
+| `/auto` is installed only for Codex | `bin/adapters.js` `COMMAND_TOOLS` | manual | init with `--agent=cursor` (no auto skill) and `--agent=codex` (auto skill) | passed 2026-11-05 |
+| Role routing and recovery | `board.js role-claim` and `role-finish` | manual | Use temporary low/normal/high tasks. Build each, check the risk-specific queues, fail and retry security, replace an active token with `--resume`, and try the old token. Race two claims on one task. Check an approval gate, missing notes, legacy ownership and a project without Git. | passed 2026-11-21 |
+| Role command installation | `bin/cli.js init`, `bin/adapters.js` | manual | Initialize separate Codex and Cursor fixtures. Check all four Claude command files, the four generated Codex skills and their exclusion from the Cursor-only skills. | passed 2026-11-21 |
+
+| Role status and targeted resume | `board.js` status output and the four role command definitions | manual | Install into a temporary Codex project. Follow a high-risk task through handoffs, add a completed checkpoint, resume the tester claim, reject the previous token and a wrong-role resume, and compare text and JSON status. | passed 2026-11-21 |
+
+## Not Yet Tested
+- Live Claude Code and Codex runs of the four role commands, including reviewer merge and recovery from interruption during a merge. The board transitions and installer were exercised directly.
+- `bin/cli.js` `init`: no automated tests for any step, including `--force` overwrite rules and what is never overwritten (`AGENTS.md`, `CLAUDE.md`, `.gitignore`, `local.md`).
+- `askCodexModels` / `savedCodexModels` / `saveCodexModels`: only checked with simulated typing, not in a real terminal; `local.md` section parsing and replacing could corrupt other sections on unusual input (CRLF files, a missing trailing newline).
+- `isKitFile`: decides which existing files `--force` may replace; a wrong answer either overwrites a user's file or leaves the kit's stale.
+- Codex and Cursor outputs have never been run inside the tools themselves.
+- The vendored `security-audit` skill and `/security --deep` import into `docs/security.md` have not been run end to end.
+- `/auto` itself (`.claude/commands/auto.md`): the stop rules and `--limit` handling have never been run on a real board.

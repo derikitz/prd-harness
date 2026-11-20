@@ -53,10 +53,26 @@ function readIfExists(file) {
   return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
 }
 
-function lastLogLine(text) {
+function taskLog(text) {
   const log = text.split(/^## Log\s*$/m)[1];
-  const lines = log ? log.split(/\r?\n/).filter((l) => l.trim().startsWith('- ')) : [];
-  return lines.length ? lines[lines.length - 1].trim().slice(2) : '';
+  if (!log) return [];
+  return log.split(/^## /m)[0].split(/\r?\n/).map(line => line.trim()).filter(line => line.startsWith('- ')).map(line => line.slice(2));
+}
+
+function lastCompletedStep(log) {
+  for (let i = log.length - 1; i >= 0; i--) {
+    const checkpoint = log[i].match(/^\d{4}-\d{2}-\d{2} — completed: (.+)$/);
+    if (checkpoint) return checkpoint[1];
+    const handoff = log[i].match(/^\d{4}-\d{2}-\d{2} — (engineer|tester|security|reviewer): (built|pass|fail); handed to \w+$/);
+    if (handoff) return `${handoff[1]}: ${handoff[2]}`;
+  }
+  return '';
+}
+
+function roleCommand(task) {
+  if (!ROLES.includes(task.nextRole)) return '';
+  const name = task.nextRole === 'tester' ? 'testers' : task.nextRole;
+  return `/next-${name}${task.roleClaim ? ` --resume ${task.id}` : ''}`;
 }
 
 // The engineer's Notes lines that the checkers start from (task template). A label that is missing, or still followed by the template's placeholder text, counts as not filled in.
@@ -127,6 +143,7 @@ function readBoard(dir) {
         gaps.push(`${file}: no frontmatter id`);
         continue;
       }
+      const log = taskLog(text);
       tasks.push({
         id: fm.id,
         title: fm.title || '',
@@ -147,7 +164,8 @@ function readBoard(dir) {
         partial: /^## Progress\s*$/m.test(text), // parked unfinished, with its work on its branch
         folder: status,
         file,
-        lastLog: lastLogLine(text),
+        lastLog: log.at(-1) || '',
+        lastCompleted: lastCompletedStep(log),
       });
     }
   }
@@ -252,7 +270,13 @@ function formatBoard({ counts, tasks, ready, gaps }) {
     const list = tasks.filter((t) => t.folder === status);
     if (!list.length) continue;
     out.push('', `${status[0].toUpperCase()}${status.slice(1)}:`);
-    for (const t of list) out.push(line(t) + (t.nextRole ? `  [${t.nextRole}: ${t.roleClaim ? 'claimed' : 'waiting'}]` : '') + (status !== 'blocked' && t.worktree ? `  (${t.worktree})` : '') + (status === 'blocked' ? waiting(t) + (t.lastLog ? `\n             ↳ ${t.lastLog}` : '') : ''));
+    for (const t of list) {
+      out.push(line(t) + (t.nextRole ? `  [${t.nextRole}: ${t.roleClaim ? 'claimed' : 'waiting'}]` : '') + (status !== 'blocked' && t.worktree ? `  (${t.worktree})` : '') + (status === 'blocked' ? waiting(t) + (t.lastLog ? `\n             ↳ ${t.lastLog}` : '') : ''));
+      if (status !== 'blocked' && roleCommand(t)) {
+        out.push(`             Last completed: ${t.lastCompleted || 'no step recorded yet'}`);
+        out.push(`             ${t.roleClaim ? 'Resume once the previous session has ended' : 'Run queue'}: ${roleCommand(t)}`);
+      }
+    }
   }
 
   out.push('', ready.length ? 'Ready (in /next order):' : 'Ready: none');
@@ -269,7 +293,9 @@ function run(dir, json) {
   const brief = (t) => ({ id: t.id, title: t.title, type: t.type, file: t.file, folder: t.folder, risk: t.risk, approval: t.approval, partial: t.partial, worktree: t.worktree, nextRole: t.nextRole, claimed: Boolean(t.roleClaim) });
   console.log(JSON.stringify({
     counts: board.counts,
-    inProgress: board.tasks.filter((t) => t.folder === 'doing' || t.folder === 'review').map(brief),
+    inProgress: board.tasks.filter((t) => t.folder === 'doing' || t.folder === 'review').map(t => ({
+      ...brief(t), lastCompleted: t.lastCompleted, roleCommand: roleCommand(t),
+    })),
     ready: board.ready.map(brief),
     roleQueues: Object.fromEntries(ROLES.map(role => [role, roleQueue(board, role).map(t => t.id)])),
     gaps: board.gaps,

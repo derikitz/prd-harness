@@ -1,6 +1,6 @@
 ---
 description: Run the security check on eligible high-risk tasks, up to two by default
-argument-hint: "[--limit=<n>]"
+argument-hint: "[--limit=<n> | --resume <task-id>]"
 disable-model-invocation: true
 ---
 
