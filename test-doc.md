@@ -20,6 +20,10 @@ This package has no automated tests yet. Checks so far were manual: `init` run a
 
 | Role status and targeted resume | `board.js` status output and the four role command definitions | manual | Install into a temporary Codex project. Follow a high-risk task through handoffs, add a completed checkpoint, resume the tester claim, reject the previous token and a wrong-role resume, and compare text and JSON status. | passed 2026-11-21 |
 
+### Retesting fixes
+
+Manual board check, passed 2026-11-21. Install the harness in a temporary project. For low-, normal- and high-risk tasks, fail final review, apply a fix and finish with `built`. Verify testing runs again and high-risk work also repeats security. For a high-risk security failure, fail the intervening retest and check that both roles retain their fix-round limits. Repeat with `docs-only` and verify the requesting checker receives the task directly. An initial build rejects `docs-only`.
+
 ## Not Yet Tested
 - Live Claude Code and Codex runs of the four role commands, including reviewer merge and recovery from interruption during a merge. The board transitions and installer were exercised directly.
 - `bin/cli.js` `init`: no automated tests for any step, including `--force` overwrite rules and what is never overwritten (`AGENTS.md`, `CLAUDE.md`, `.gitignore`, `local.md`).

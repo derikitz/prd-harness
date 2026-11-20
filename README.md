@@ -216,6 +216,8 @@ After you've written the PRD, WBS and tasks yourself, `/auto` runs `/next` for y
 
 ### Running a single role
 
+When a checker requests a fix that changes behavior or tests, the tester verifies the revised work before it reaches security or final review. A correction limited to explanatory text goes straight back to the checker who requested it.
+
 Run `/next-engineer` to build ready tasks or fix findings. Each finished build goes to the first check its risk requires. Use `/next-testers` for normal- and high-risk tasks, `/next-security` for high-risk tasks that passed testing, and `/next-reviewer` for final review and merge. Low-risk builds go directly to review. Each command handles up to two tasks in sequence. For one task in Codex, for example, use `$next-testers --limit=1`.
 
 Run `/status` to see the last recorded step, which role has the task, and the command to continue. A waiting task is available to its role's queue. Once a session holding a claim has ended, use the displayed command, for example `/next-testers --resume T-1.2-a` (Codex: `$next-testers --resume T-1.2-a`). This resumes only that task in its existing worktree. See [role handoffs and recovery](.claude/harness/role-runs.md).

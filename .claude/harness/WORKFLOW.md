@@ -39,6 +39,8 @@ If the project already has a PRD or WBS in its own format, convert it once with 
 17. **PRD changes reach the tasks.** Every task records the `prd_version` it was written against. When a Changelog row names one of its requirements in a later version, `/tasks` amends a `todo/` or `blocked/` task in place (logged under `## Amendments`); a task already started or done is never reopened — the difference becomes a follow-up task in the same work package.
 18. **Unfinished work is resumable.** A parked task gets a `## Progress` section (done, left, next step, blocker) and, when blocked, `blocked_by: decision | secret | external | <task ID>`. Partly done tasks go before new ones of the same priority. When a task waits on a person, `/next` can offer to split it: the finished part is merged now, and the rest becomes a new blocked task.
 
+After a fix requested by a checker, testing runs again, followed by security for high-risk tasks and then final review. This also applies to a behavior-changing fix on a low-risk task. A correction limited to explanatory text can return directly to the requesting checker and continue through the remaining checks.
+
 ## Parallel Sessions
 Several terminals can run `/next` at once (git repos). The board stays in the main checkout; each session builds in its own worktree. `/next` reads `.claude/harness/parallel.md` for the details.
 

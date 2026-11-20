@@ -63,7 +63,7 @@ function lastCompletedStep(log) {
   for (let i = log.length - 1; i >= 0; i--) {
     const checkpoint = log[i].match(/^\d{4}-\d{2}-\d{2} — completed: (.+)$/);
     if (checkpoint) return checkpoint[1];
-    const handoff = log[i].match(/^\d{4}-\d{2}-\d{2} — (engineer|tester|security|reviewer): (built|pass|fail); handed to \w+$/);
+    const handoff = log[i].match(/^\d{4}-\d{2}-\d{2} — (engineer|tester|security|reviewer): (built|docs-only|pass|fail); handed to \w+$/);
     if (handoff) return `${handoff[1]}: ${handoff[2]}`;
   }
   return '';
@@ -157,7 +157,7 @@ function readBoard(dir) {
         worktree: fm.worktree || '',
         nextRole: fm.next_role || '',
         roleClaim: fm.role_claim || '',
-        retryCheck: fm.retry_check || '',
+        retriedChecks: toList(fm.retry_check),
         prdVersion: fm.prd_version || '',
         blockedBy: fm.blocked_by || '',
         missingNotes: missingNotes(text),
@@ -503,22 +503,24 @@ function finishRole(dir, id, token, outcome) {
     const task = readBoard(dir).tasks.find(t => t.id === id);
     if (!task || !token || task.roleClaim !== token || !['doing', 'review'].includes(task.folder)) throw new Error(`No matching active role claim on ${id}`);
     const role = task.nextRole;
-    const checks = CHECKS[task.risk];
+    // A low-risk task normally skips testing. A behavior-changing fix still needs a tester.
+    const checks = task.risk === 'low' && task.retriedChecks.length ? CHECKS.normal : CHECKS[task.risk];
     if (!checks || (role !== 'engineer' && !checks.includes(role))) throw new Error(`Invalid role or risk on ${id}`);
-    let next, retry = task.retryCheck;
-    if (role === 'engineer' && outcome === 'built') {
+    const retried = task.retriedChecks;
+    let next;
+    if (role === 'engineer' && (outcome === 'built' || outcome === 'docs-only')) {
       if (task.missingNotes.length) throw new Error(`Fill in Notes: ${task.missingNotes.join(', ')}`);
-      next = retry || checks[0];
+      if (outcome === 'docs-only' && !retried.length) throw new Error('docs-only applies only to a fix requested by a checker');
+      next = outcome === 'docs-only' ? retried.at(-1) : checks[0];
     } else if (checks.includes(role) && outcome === 'fail') {
-      if (retry === role) throw new Error('Repeat failure: park per /next step 6 before releasing the claim');
-      retry = role;
+      if (retried.includes(role)) throw new Error('Repeat failure: park per /next step 6 before releasing the claim');
+      retried.push(role);
       next = 'engineer';
     } else if (checks.includes(role) && outcome === 'pass') {
       if (role === 'reviewer') throw new Error('Reviewer finalizes using /next step 7 while holding the claim');
       next = checks[checks.indexOf(role) + 1];
-      retry = '';
     } else throw new Error(`Invalid outcome ${outcome} for ${role}`);
-    saveRole(dir, task, { next_role: next, role_claim: '', retry_check: retry }, `${role}: ${outcome}; handed to ${next}`, next === 'engineer' ? 'doing' : 'review');
+    saveRole(dir, task, { next_role: next, role_claim: '', retry_check: retried.join(',') }, `${role}: ${outcome}; handed to ${next}`, next === 'engineer' ? 'doing' : 'review');
     console.log(`${id} handed to ${next}`);
   });
 }
