@@ -38,6 +38,22 @@ The reviewer had to find the tester's files under Tests as well as Changed files
 
 Passed 2026-11-21. In a temporary Git installation, try claiming a gated ready task with and without explicit engineering approval. Verify the approved claim is logged, the build hands off to testing, and a second gated task still requires its own approval. Also verify the board rejects approval for another role, a dependency-blocked task, an ungated task, a duplicate claim, or a combined approval and resume.
 
+### Usage comparison for one high-risk task
+
+On 2026-11-21 two temporary projects started at the same Git commit, `2bec1b8`, with the same installed Codex skills and external-input parser task. In hosted Codex, run `$next` once in one project. In the other, run engineering, testing, security and review in four fresh sessions, each with `--limit=1`. Each manager delegated to fresh specialist agents. The runs were sequential, with one task worktree per project and no fix rounds.
+
+| Observed for the completed task | One `$next` | Four role commands |
+|---|---:|---:|
+| Manager sessions + specialist starts | 1 + 4 | 4 + 4 |
+| Elapsed wall time including handoffs | 3 min 46 s | 5 min 42 s |
+| Sessions reading the task / code map / implementation / workflow | 5 / 4 / 3 / 5 | 8 / 5 / 4 / 8 |
+| Total session/file reads across those four files | 17 | 25 |
+| Squash commit | `840ebf8` | `72209d7` |
+
+Each session reported explicit content reads once per file, excluding tool-only execution and repeated reads within that session. Timings are from dispatch through observed completion. The individual role runs took approximately 1:32, 1:25, 1:18 and 1:27. Both main checkouts passed all three tests and the same independent parser checks. Each finished clean with one task commit and no board gaps.
+
+Actual input, output, cached tokens and subscription usage were unavailable. A standalone CLI attempt blocked before reading the board and was excluded. This single paired run measures context repeated across sessions and the size of each work interval. File counts and elapsed time cannot establish a quota ratio.
+
 ## Not Yet Tested
 - Interactive command discovery in the Codex client, a live Claude Code run, and recovery from an interruption during the merge itself. The cross-session exercise interrupted testing.
 - `bin/cli.js` `init`: no automated tests for any step, including `--force` overwrite rules and what is never overwritten (`AGENTS.md`, `CLAUDE.md`, `.gitignore`, `local.md`).
