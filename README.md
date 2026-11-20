@@ -219,6 +219,8 @@ After you've written the PRD, WBS and tasks yourself, `/auto` runs `/next` for y
 
 ### Running a single role
 
+When `/next-engineer` reaches a ready task that requires approval, it shows you the task and its scope. Approving lets engineering complete that task and stop at the handoff. Declining leaves it on the board. You can run its checks in a later session.
+
 When a checker requests a fix that changes behavior or tests, the tester verifies the revised work before it reaches security or final review. A correction limited to explanatory text goes straight back to the checker who requested it.
 
 Run `/next-engineer` to build ready tasks or fix findings. Each finished build goes to the first check its risk requires. Use `/next-testers` for normal- and high-risk tasks, `/next-security` for high-risk tasks that passed testing, and `/next-reviewer` for final review and merge. Low-risk builds go directly to review. Each command handles up to two tasks in sequence. For one task in Codex, for example, use `$next-testers --limit=1`.

@@ -34,6 +34,10 @@ Passed 2026-11-21 in an isolated Git project initialized with `--agent=codex`. F
 
 The reviewer had to find the tester's files under Tests as well as Changed files, and stage the deletion at the original tracked todo path. Automatic UTC log dates also differed from the Sydney checkpoint dates around midnight.
 
+### Engineering approval
+
+Passed 2026-11-21. In a temporary Git installation, try claiming a gated ready task with and without explicit engineering approval. Verify the approved claim is logged, the build hands off to testing, and a second gated task still requires its own approval. Also verify the board rejects approval for another role, a dependency-blocked task, an ungated task, a duplicate claim, or a combined approval and resume.
+
 ## Not Yet Tested
 - Interactive command discovery in the Codex client, a live Claude Code run, and recovery from an interruption during the merge itself. The cross-session exercise interrupted testing.
 - `bin/cli.js` `init`: no automated tests for any step, including `--force` overwrite rules and what is never overwritten (`AGENTS.md`, `CLAUDE.md`, `.gitignore`, `local.md`).

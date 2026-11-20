@@ -430,6 +430,7 @@ function claimTask(dir, id, preferred, token = '') {
     text = setField(text, 'role_claim', token);
   }
   const date = new Date().toISOString().slice(0, 10);
+  if (token && task.approval === 'required') text = `${text.trimEnd()}\n- ${date} — user approved engineering for ${id} in /next-engineer`;
   text = `${text.trimEnd()}\n- ${date} — claimed by ${token ? '/next-engineer' : '/next'}${worktree ? ` (worktree ${worktree})` : ''}\n`;
   fs.writeFileSync(doingFile, text);
 
@@ -475,12 +476,19 @@ function saveRole(dir, task, fields, message, folder = task.folder) {
   fs.renameSync(temp, dest);
 }
 
-function claimRole(dir, role, id, resume) {
-  if (!ROLES.includes(role) || !id) throw new Error('Usage: board.js role-claim <role> <task id> [--resume]');
+function claimRole(dir, role, id, options) {
+  const [option] = options;
+  if (!ROLES.includes(role) || !TASK_ID.test(id || '') || options.length > 1 || (option && !['--resume', '--approved'].includes(option))) {
+    throw new Error('Usage: board.js role-claim <role> <task id> [--resume | --approved]');
+  }
+  const resume = option === '--resume';
   withClaimLock(dir, id, () => {
     const board = readBoard(dir);
     const task = board.tasks.find(t => t.id === id);
     if (!task || !Object.hasOwn(CHECKS, task.risk)) throw new Error(`Missing task or invalid risk for ${id}`);
+    if (option === '--approved' && (role !== 'engineer' || task.approval !== 'required' || !board.ready.includes(task))) {
+      throw new Error(`Approval applies only to a ready engineering task requiring approval: ${id}`);
+    }
     const token = require('crypto').randomUUID();
     if (resume) {
       if (!['doing', 'review'].includes(task.folder) || task.nextRole !== role || !task.roleClaim) throw new Error(`No active ${role} claim on ${id}`);
@@ -488,7 +496,7 @@ function claimRole(dir, role, id, resume) {
       throw new Error(`${id} is no longer available for ${role}`);
     }
     if (board.ready.includes(task)) {
-      if (task.approval === 'required') throw new Error(`${id} requires approval; use /next ${id}`);
+      if (task.approval === 'required' && option !== '--approved') throw new Error(`Show the scope of ${id} and obtain approval before claiming it with --approved`);
       claimTask(dir, id, '', token);
     } else {
       if (task.worktree && !fs.existsSync(path.join(dir, task.worktree))) throw new Error(`Missing worktree ${task.worktree}`);
@@ -534,7 +542,7 @@ if (require.main === module) {
   const [command, arg] = args.filter((a) => !a.startsWith('-'));
   try {
     if ((command === 'claim' || command === 'lock') && !arg) throw new Error(`Usage: board.js ${command} <task id>`);
-    if (command === 'role-claim') claimRole(process.cwd(), arg, args[2], args.includes('--resume'));
+    if (command === 'role-claim') claimRole(process.cwd(), arg, args[2], args.slice(3));
     else if (command === 'role-finish') finishRole(process.cwd(), arg, args[2], args[3]);
     else if (command === 'claim') claim(process.cwd(), arg, preferred);
     else if (command === 'lock') lock(process.cwd(), arg);
