@@ -16,6 +16,8 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const WORKTREES_DIR = '.claude/worktrees';
 const MERGE_LOCK = 'prd-harness-merge.lock';
 const CLAIM_LOCK = 'prd-harness-claim.lock';
+const CHECKS = { low: ['reviewer'], normal: ['tester', 'reviewer'], high: ['tester', 'security', 'reviewer'] };
+const ROLES = ['engineer', 'tester', 'security', 'reviewer'];
 // Lockfiles and dependency lists: when one changes between tasks, a reused worktree needs a reinstall.
 const DEPENDENCY_FILE = /lock|^requirements.*\.txt$|^go\.sum$/i;
 
@@ -26,7 +28,7 @@ function parseFrontmatter(text) {
   for (const line of match[1].split(/\r?\n/)) {
     const m = line.match(/^(\w+):\s*(.*)$/);
     if (!m) continue;
-    let value = m[2].replace(/\s+#.*$/, '').trim();
+    let value = m[2].replace(/(?:^|\s+)#.*$/, '').trim();
     if (value.startsWith('[')) value = value.slice(1, -1).split(',').map((v) => v.trim()).filter(Boolean);
     data[m[1]] = value;
   }
@@ -136,6 +138,9 @@ function readBoard(dir) {
         risk: fm.risk || 'normal',
         status: fm.status || '',
         worktree: fm.worktree || '',
+        nextRole: fm.next_role || '',
+        roleClaim: fm.role_claim || '',
+        retryCheck: fm.retry_check || '',
         prdVersion: fm.prd_version || '',
         blockedBy: fm.blocked_by || '',
         missingNotes: missingNotes(text),
@@ -247,7 +252,7 @@ function formatBoard({ counts, tasks, ready, gaps }) {
     const list = tasks.filter((t) => t.folder === status);
     if (!list.length) continue;
     out.push('', `${status[0].toUpperCase()}${status.slice(1)}:`);
-    for (const t of list) out.push(line(t) + (status !== 'blocked' && t.worktree ? `  (${t.worktree})` : '') + (status === 'blocked' ? waiting(t) + (t.lastLog ? `\n             ↳ ${t.lastLog}` : '') : ''));
+    for (const t of list) out.push(line(t) + (t.nextRole ? `  [${t.nextRole}: ${t.roleClaim ? 'claimed' : 'waiting'}]` : '') + (status !== 'blocked' && t.worktree ? `  (${t.worktree})` : '') + (status === 'blocked' ? waiting(t) + (t.lastLog ? `\n             ↳ ${t.lastLog}` : '') : ''));
   }
 
   out.push('', ready.length ? 'Ready (in /next order):' : 'Ready: none');
@@ -261,11 +266,12 @@ function formatBoard({ counts, tasks, ready, gaps }) {
 function run(dir, json) {
   const board = readBoard(dir);
   if (!json) return console.log(formatBoard(board));
-  const brief = (t) => ({ id: t.id, title: t.title, type: t.type, file: t.file, folder: t.folder, risk: t.risk, approval: t.approval, partial: t.partial, worktree: t.worktree });
+  const brief = (t) => ({ id: t.id, title: t.title, type: t.type, file: t.file, folder: t.folder, risk: t.risk, approval: t.approval, partial: t.partial, worktree: t.worktree, nextRole: t.nextRole, claimed: Boolean(t.roleClaim) });
   console.log(JSON.stringify({
     counts: board.counts,
     inProgress: board.tasks.filter((t) => t.folder === 'doing' || t.folder === 'review').map(brief),
     ready: board.ready.map(brief),
+    roleQueues: Object.fromEntries(ROLES.map(role => [role, roleQueue(board, role).map(t => t.id)])),
     gaps: board.gaps,
   }, null, 2));
 }
@@ -307,7 +313,7 @@ function tryLock(file, owner) {
 }
 
 // Claims take turns behind a short lock, so two sessions starting at once can't take the same task.
-function claim(dir, id, preferred) {
+function withClaimLock(dir, id, action) {
   const file = lockPath(dir, CLAIM_LOCK);
   const deadline = Date.now() + 15000;
   while (!tryLock(file, id)) {
@@ -317,7 +323,7 @@ function claim(dir, id, preferred) {
     Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 200);
   }
   try {
-    claimTask(dir, id, preferred);
+    return action();
   } finally {
     fs.rmSync(file, { force: true });
   }
@@ -349,10 +355,12 @@ function pickWorktree(dir, tasks, preferred) {
 }
 
 // Moves a todo or blocked task to doing/ and, in a git repo, checks out its branch task/<id> in a free session worktree.
-function claimTask(dir, id, preferred) {
+function claimTask(dir, id, preferred, token = '') {
   const { tasks } = readBoard(dir);
   const task = tasks.find((t) => t.id === id);
   if (!task) throw new Error(`No task ${id}`);
+  const sharedTask = tasks.find(t => t.nextRole && !t.worktree && ['doing', 'review'].includes(t.folder));
+  if (sharedTask) throw new Error(`Finish ${sharedTask.id} first: its role workflow is using the shared checkout`);
   if (task.folder !== 'todo' && task.folder !== 'blocked') {
     throw new Error(`${id} is in tasks/${task.folder}/, not todo/ or blocked/ — another session may be working on it`);
   }
@@ -391,8 +399,12 @@ function claimTask(dir, id, preferred) {
 
   let text = setField(fs.readFileSync(doingFile, 'utf8'), 'status', 'doing').replace(/^blocked_by:.*$/m, 'blocked_by:');
   if (worktree) text = setField(text, 'worktree', worktree);
+  if (token) {
+    text = setField(text, 'next_role', 'engineer');
+    text = setField(text, 'role_claim', token);
+  }
   const date = new Date().toISOString().slice(0, 10);
-  text = `${text.trimEnd()}\n- ${date} — claimed by /next${worktree ? ` (worktree ${worktree})` : ''}\n`;
+  text = `${text.trimEnd()}\n- ${date} — claimed by ${token ? '/next-engineer' : '/next'}${worktree ? ` (worktree ${worktree})` : ''}\n`;
   fs.writeFileSync(doingFile, text);
 
   console.log(`claimed  ${id} → tasks/doing/${path.basename(task.file)}`);
@@ -413,6 +425,78 @@ function unlock(dir) {
   console.log('unlocked');
 }
 
+function claim(dir, id, preferred) {
+  withClaimLock(dir, id, () => claimTask(dir, id, preferred));
+}
+
+function roleQueue(board, role) {
+  const active = board.tasks.filter(t => ['doing', 'review'].includes(t.folder));
+  const handoffs = active.filter(t => t.nextRole === role && !t.roleClaim);
+  // Without worktrees, outstanding changes share the only checkout.
+  return role === 'engineer' && active.every(t => t.worktree) ? handoffs.concat(board.ready) : handoffs;
+}
+
+function saveRole(dir, task, fields, message, folder = task.folder) {
+  const file = path.join(dir, task.file);
+  const dest = path.join(dir, 'tasks', folder, path.basename(file));
+  let text = fs.readFileSync(file, 'utf8');
+  for (const [key, value] of Object.entries({ ...fields, status: folder })) text = setField(text, key, value);
+  text = `${text.trimEnd()}\n- ${new Date().toISOString().slice(0, 10)} — ${message}\n`;
+  const temp = file + '.role-tmp';
+  fs.writeFileSync(temp, text);
+  // Move the still-claimed original first. If interrupted, its owner can repeat the transition.
+  if (file !== dest) fs.renameSync(file, dest);
+  fs.renameSync(temp, dest);
+}
+
+function claimRole(dir, role, id, resume) {
+  if (!ROLES.includes(role) || !id) throw new Error('Usage: board.js role-claim <role> <task id> [--resume]');
+  withClaimLock(dir, id, () => {
+    const board = readBoard(dir);
+    const task = board.tasks.find(t => t.id === id);
+    if (!task || !Object.hasOwn(CHECKS, task.risk)) throw new Error(`Missing task or invalid risk for ${id}`);
+    const token = require('crypto').randomUUID();
+    if (resume) {
+      if (!['doing', 'review'].includes(task.folder) || task.nextRole !== role || !task.roleClaim) throw new Error(`No active ${role} claim on ${id}`);
+    } else if (!roleQueue(board, role).includes(task)) {
+      throw new Error(`${id} is no longer available for ${role}`);
+    }
+    if (board.ready.includes(task)) {
+      if (task.approval === 'required') throw new Error(`${id} requires approval; use /next ${id}`);
+      claimTask(dir, id, '', token);
+    } else {
+      if (task.worktree && !fs.existsSync(path.join(dir, task.worktree))) throw new Error(`Missing worktree ${task.worktree}`);
+      saveRole(dir, task, { role_claim: token }, `${role} ${resume ? 'resumed' : 'claimed'} this step`);
+    }
+    console.log(`role claim ${token}`);
+  });
+}
+
+function finishRole(dir, id, token, outcome) {
+  withClaimLock(dir, id, () => {
+    const task = readBoard(dir).tasks.find(t => t.id === id);
+    if (!task || !token || task.roleClaim !== token || !['doing', 'review'].includes(task.folder)) throw new Error(`No matching active role claim on ${id}`);
+    const role = task.nextRole;
+    const checks = CHECKS[task.risk];
+    if (!checks || (role !== 'engineer' && !checks.includes(role))) throw new Error(`Invalid role or risk on ${id}`);
+    let next, retry = task.retryCheck;
+    if (role === 'engineer' && outcome === 'built') {
+      if (task.missingNotes.length) throw new Error(`Fill in Notes: ${task.missingNotes.join(', ')}`);
+      next = retry || checks[0];
+    } else if (checks.includes(role) && outcome === 'fail') {
+      if (retry === role) throw new Error('Repeat failure: park per /next step 6 before releasing the claim');
+      retry = role;
+      next = 'engineer';
+    } else if (checks.includes(role) && outcome === 'pass') {
+      if (role === 'reviewer') throw new Error('Reviewer finalizes using /next step 7 while holding the claim');
+      next = checks[checks.indexOf(role) + 1];
+      retry = '';
+    } else throw new Error(`Invalid outcome ${outcome} for ${role}`);
+    saveRole(dir, task, { next_role: next, role_claim: '', retry_check: retry }, `${role}: ${outcome}; handed to ${next}`, next === 'engineer' ? 'doing' : 'review');
+    console.log(`${id} handed to ${next}`);
+  });
+}
+
 module.exports = { readBoard, formatBoard, run, claim, lock, unlock };
 
 if (require.main === module) {
@@ -422,7 +506,9 @@ if (require.main === module) {
   const [command, arg] = args.filter((a) => !a.startsWith('-'));
   try {
     if ((command === 'claim' || command === 'lock') && !arg) throw new Error(`Usage: board.js ${command} <task id>`);
-    if (command === 'claim') claim(process.cwd(), arg, preferred);
+    if (command === 'role-claim') claimRole(process.cwd(), arg, args[2], args.includes('--resume'));
+    else if (command === 'role-finish') finishRole(process.cwd(), arg, args[2], args[3]);
+    else if (command === 'claim') claim(process.cwd(), arg, preferred);
     else if (command === 'lock') lock(process.cwd(), arg);
     else if (command === 'unlock') unlock(process.cwd());
     else run(path.resolve(command || '.'), args.includes('--json'));

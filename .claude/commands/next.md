@@ -7,6 +7,7 @@ Follow `.claude/harness/WORKFLOW.md`, and read `.claude/harness/parallel.md` for
 
 0. If the project has code but no `code-doc.md`, suggest running `/codedoc` first — otherwise every agent explores the codebase on its own.
 1. **Pick.** Run `node .claude/harness/board.js --json`.
+   - An in-progress task with `nextRole` belongs to the role workflow, even when explicitly named. Report its next role and claim status; use the recovery procedure in `.claude/harness/role-runs.md` for an exhausted role session.
    - Tasks in `inProgress` belong to other sessions — never take them over. Mention them in one line.
    - If `$ARGUMENTS` names a task in `tasks/doing/` or `tasks/review/` (e.g. its session crashed), resume it in its existing worktree: skip to the step matching its folder.
    - Else if `$ARGUMENTS` names a task, use it — a task in `tasks/blocked/` too, which means the user has cleared its blocker. If a gap says it `changed in PRD`, stop and suggest `/tasks` first, so it isn't built to old criteria.

@@ -68,6 +68,7 @@ The main session acts as project manager: it owns the PRD, WBS and task board, a
 | `/tasks [wbs code]` | Turn work packages into task files |
 | `/next [task id]` | Pick the next ready task, run the checks its risk needs, commit it |
 | `/auto [--limit=<n>]` | Claude Code and Codex only: run `/next` on up to n ready tasks in a row (default 2), stopping at approval gates, blockers and failed checks |
+| `/next-engineer`, `/next-testers`, `/next-security`, `/next-reviewer` | Process up to two tasks for one role. Each handoff records the next role on the same task. See `role-runs.md` for claims, fix rounds and recovery. |
 | `/bug <what's wrong>` | Log a bug as a task linked to the requirement it breaks |
 | `/security [area]` | Full-project security audit; schedule fixes as WBS work |
 | `/check-sec [full or chapter]` | On demand, not part of `/next`: OWASP ASVS 5.0 check at the PRD's level, results in `docs/compliance.md` |

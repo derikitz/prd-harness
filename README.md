@@ -150,6 +150,7 @@ Customize any agent — its model, your test framework, conventions — in `.cla
 | `/tasks [wbs code]` | Turn work packages into task files |
 | `/next [task id]` | Build, check and commit the next ready task |
 | `/auto [--limit=<n>]` | Claude Code and Codex only: run `/next` on up to `n` ready tasks in a row (default 2) |
+| `/next-engineer`, `/next-testers`, `/next-security`, `/next-reviewer` | Run one role on up to two eligible tasks. Each accepts `--limit=<n>`. Available in Claude Code and Codex. |
 | `/bug <what's wrong>` | Log a bug as a task linked to the requirement it breaks |
 | `/status` | Board summary and gaps (read-only) |
 | `/security [area]` | Full security audit; schedule fixes as WBS work |
@@ -212,6 +213,12 @@ This overwrites only the kit's own files in `.claude/agents`, `commands`, `harne
 ### Running several tasks in a row
 
 After you've written the PRD, WBS and tasks yourself, `/auto` runs `/next` for you on the next ready tasks, two by default; `/auto --limit=5` for more. It follows every `/next` rule: it never approves a task that needs approval for you, never pushes, and stops at the first blocker, failed check or question only you can answer. It prints one summary at the end. Each task still uses several subagents, so a long run uses a lot of your limits. Claude Code and Codex only.
+
+### Running a single role
+
+Run `/next-engineer` to build ready tasks or fix findings. Each finished build goes to the first check its risk requires. Use `/next-testers` for normal- and high-risk tasks, `/next-security` for high-risk tasks that passed testing, and `/next-reviewer` for final review and merge. Low-risk builds go directly to review. Each command handles up to two tasks in sequence. For one task in Codex, for example, use `$next-testers --limit=1`.
+
+The board records each handoff before the next task starts. A fresh session can pick up waiting work in the same worktree. If a session ends during a claimed step, tell the next session which task to resume and confirm the old session has ended. See [role handoffs and recovery](.claude/harness/role-runs.md).
 
 ### Newer security-audit skill
 
