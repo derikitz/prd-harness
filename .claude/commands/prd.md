@@ -14,12 +14,13 @@ Request: $ARGUMENTS
 2. If the project already has code, read `code-doc.md` (suggest `/codedoc` first if it's missing), plus the README and manifest. Features that already exist and work become requirements with status `done`.
 3. Copy `.claude/harness/templates/prd.md` to `docs/prd.md`.
 4. Interview the user to fill it in — a few focused questions at a time (use AskUserQuestion when the options are clear), starting with problem, users and goals, then requirements and acceptance criteria, then the Security and Privacy section (data handled, roles, authentication, compliance). Don't invent business rules; put unknowns under Open Questions.
-5. Show a short summary of the requirements and ask the user which to mark `approved`.
+5. Show a short summary of the requirements and ask the user which to mark `approved`. If open questions remain, offer `/questions` to work through them one at a time.
 
 **If it exists:**
 1. Apply the requested change. If no change was given, review the PRD for gaps — vague requirements, missing acceptance criteria, unresolved open questions — and propose fixes.
 2. Changing an `approved` requirement needs the user's confirmation. Bump the version and add a Changelog row whose Affected IDs list every changed requirement ID — the board script uses that column to find tasks written against the old version.
 3. Search `docs/wbs.md` and `tasks/` for the affected requirement IDs, list what's impacted (by task folder: todo/blocked tasks get amended, started or done ones get a follow-up task), and suggest `/wbs` then `/tasks`.
+4. If unresolved open questions remain, offer `/questions` to work through them one at a time.
 
 ## Importing an existing PRD
 The goal is a one-time conversion: afterwards `docs/prd.md` is the only source of truth and no agent reads the original again.
@@ -32,4 +33,4 @@ The goal is a one-time conversion: afterwards `docs/prd.md` is the only source o
    - If the project has code, use `code-doc.md` to mark requirements that are already built as `done`.
    - Set `source:` in the frontmatter to the original's path and add a Changelog row `Imported from <file>`.
 4. **Approval.** Imported requirements start as `draft`. Ask the user once whether the original was already signed off: mark all `approved`, pick individually, or keep as `draft`.
-5. Show a short summary (counts by status, open questions) and suggest `/wbs` — or `/wbs import <file>` if the project also has an existing WBS (the same file, if it held both).
+5. Show a short summary (counts by status, open questions), offer `/questions` for unresolved decisions, and suggest `/wbs` — or `/wbs import <file>` if the project also has an existing WBS (the same file, if it held both).

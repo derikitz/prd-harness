@@ -104,6 +104,8 @@ flowchart LR
 
 You approve the PRD before anything is built. When requirements change, run `/prd <change>` → `/wbs` → `/tasks` and the change flows down. Each task records the PRD version it was written for, so the board flags tasks a change has left behind. `/tasks` updates the ones not started yet and adds follow-up tasks for ones already started or done, so finished work is never reopened.
 
+**Decisions to work through?** Run `/questions` (Codex: `$questions`) to answer PRD open questions and decisions blocking tasks in one conversation. The main session asks one question at a time, explains the relevant tradeoffs and saves each answer in the existing PRD/task records before continuing. You can skip, defer or stop, then resume later without repeating resolved questions. Changes to approved requirements still need confirmation; task resumption stays explicit through `/next <id>` after any required `/wbs` and `/tasks` updates.
+
 ### 2. Build
 `/next` picks the next ready task, has the **engineer** build it, then runs only the checks that task needs:
 
@@ -147,6 +149,7 @@ Customize any agent — its model, your test framework, conventions — in `.cla
 |---|---|
 | `/codedoc [area]` | Map the codebase into `code-doc.md`, or fix entries that no longer match the code |
 | `/prd [change, or import <file>]` | Create the PRD by interviewing you, import an existing one, or apply a change to it |
+| `/questions` | Answer PRD open questions and task-blocking decisions one at a time, saving each answer |
 | `/design [screen]` | Design system and screen specs (optional) |
 | `/wbs [import <file>]` | Build or update the WBS from the PRD, or import an existing one |
 | `/tasks [wbs code]` | Turn work packages into task files |

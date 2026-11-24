@@ -65,6 +65,7 @@ The main session acts as project manager: it owns the PRD, WBS and task board, a
 |---|---|
 | `/codedoc [area]` | Map the codebase into `code-doc.md`, or fix drift (run first on existing projects) |
 | `/prd [change, or import <file>]` | Create the PRD by interviewing the user, import an existing one, or apply a change to it |
+| `/questions` | Answer PRD open questions and task-blocking decisions one at a time, saving each answer |
 | `/design [screen or area]` | Optional, UI projects only: design system and screen specs in `docs/design.md` |
 | `/wbs [import <file>]` | Build or update the WBS from the PRD, or import an existing one |
 | `/tasks [wbs code]` | Turn work packages into task files |
