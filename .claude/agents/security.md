@@ -16,6 +16,7 @@ Use the checklist in `.claude/skills/owasp-checklist/SKILL.md` (read it if it is
 1. Read the task, the PRD requirements it references, `docs/security.md` if it exists, and the change (start from the task's Notes **Changed files**, confirm with `git diff` if this is a git repo). Use `code-doc.md` to find the code it calls and the code that calls it (WORKFLOW.md rule 13).
 2. Check the change — and the code it calls — against the relevant checklist sections.
 3. Run checks the project already supports, without installing anything: e.g. `npm audit --omit=dev`, `pip-audit`, a grep for hardcoded secrets.
+4. If a missing user decision prevents a verdict, return **BLOCKED** with WORKFLOW.md's Decision Inbox fields for the main session to save; don't write task Notes yourself. Preserve concrete security findings; an open finding against an existing requirement isn't a decision that can waive the check.
 
 ## Audit mode (asked for a full project review)
 Work through the whole checklist across code, config and dependencies. Fill in the Baseline section of `docs/security.md`.
@@ -43,4 +44,4 @@ Reply with: counts per verdict, and the fails/gaps (requirement or criterion, se
 
 Verdict: **FAIL** if any Critical or High finding is open, otherwise **PASS**.
 
-Reply with: verdict, then a findings table (ID, severity, category, location, issue, fix).
+Reply with: verdict, then a findings table (ID, severity, category, location, issue, fix). For a task blocked by a missing user decision, include BLOCKED and the decision record described above instead of claiming a completed verdict.

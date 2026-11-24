@@ -41,6 +41,26 @@ If the project already has a PRD or WBS in its own format, convert it once with 
 
 After a fix requested by a checker, testing runs again, followed by security for high-risk tasks and then final review. This also applies to a behavior-changing fix on a low-risk task. A correction limited to explanatory text can return directly to the requesting checker and continue through the remaining checks.
 
+## Decision Inbox
+The inbox is a view of PRD Open Questions and tasks blocked by `decision`, surfaced by `/status` and answered through `/questions`. There is no separate inbox file or background scan.
+
+When an agent encounters a missing user decision that prevents the assigned work or its checks, stop the affected work instead of guessing. Use the context already gathered; don't start other agents or investigate unrelated tasks to prepare the question. Record this compact block under the task's `## Notes` (one block per distinct decision):
+
+### Decision needed: <short title>
+- **Status:** open
+- **Question:** one specific question the user can answer.
+- **Why it matters:** what cannot proceed, and the consequence of waiting.
+- **Affected:** this task and its requirement IDs; other task IDs only when already known.
+- **Options:** up to three meaningful choices with a short tradeoff each, when known.
+- **Recommendation:** a proposed choice and why, or state what evidence is missing to recommend one.
+- **Answer:** pending; append the date and the user's answer when received.
+
+Keep entries brief. Update a matching unresolved block rather than duplicating it. Preserve answered entries; a new decision after resolution gets its own block. During planning, use the same fields under the existing PRD Open Questions entry, keeping its unresolved checkbox. The main session owns PRD edits and follows the version/Changelog rules; subagents report proposed PRD questions rather than editing the shared PRD.
+
+An agent may save the block only within its existing write permissions. A read-only reviewer or security agent returns it in its report for the main session to save under Notes. The main session records a dated Log line naming the question and why work is waiting, keeps Progress current and uses the existing parking procedure with `blocked_by: decision`. A checker can return **BLOCKED** when a missing decision prevents a verdict; preserve any concrete findings already established and don't report PASS. An implementation defect or a security finding against an existing requirement is still a finding, not a user decision that can waive the required check. Secrets, external waits and task dependencies retain their own blocker types.
+
+`/questions` updates Status to `resolved` only when the decision is fully answered and any required approval is confirmed; otherwise use `open`, `deferred` or `pending approval`. It records the answer without changing task status, claims or approval gates. A recommendation is never a user decision. `/status` remains read-only and keeps its existing read limits.
+
 ## Parallel Sessions
 Several terminals can run `/next` at once (git repos). The board stays in the main checkout; each session builds in its own worktree. `/next` reads `.claude/harness/parallel.md` for the details.
 

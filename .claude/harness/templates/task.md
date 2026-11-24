@@ -33,6 +33,7 @@ Decisions made, gotchas.
 **Verify with** (engineer): the exact test/build/lint commands run.
 
 <!-- Added only when needed:
+### Decision needed: <short title> — under Notes; use WORKFLOW.md's Decision Inbox fields for a missing user decision. No empty decision blocks on ordinary tasks.
 ## Progress — written by /next when the task is parked unfinished: criteria done, criteria left, files touched, next step, blocker.
 ## Amendments — written by /tasks when a PRD change updates this task: `YYYY-MM-DD — PRD 0.4: FR-003 now requires MFA; criterion 2 changed`. -->
 

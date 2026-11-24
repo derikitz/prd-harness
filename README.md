@@ -106,6 +106,8 @@ You approve the PRD before anything is built. When requirements change, run `/pr
 
 **Decisions to work through?** Run `/questions` (Codex: `$questions`) to answer PRD open questions and decisions blocking tasks in one conversation. The main session asks one question at a time, explains the relevant tradeoffs and saves each answer in the existing PRD/task records before continuing. You can skip, defer or stop, then resume later without repeating resolved questions. Changes to approved requirements still need confirmation; task resumption stays explicit through `/next <id>` after any required `/wbs` and `/tasks` updates.
 
+The **decision inbox** uses those same records. When work or a check needs a user decision, the team records a short question, why it blocks work, affected IDs, known options and a recommendation under task Notes (or PRD Open Questions during planning). `/status` surfaces what needs you; `/questions` uses the prepared context and saves your answer. Recommendations stay proposals until you decide. Recording a decision uses the current agent's context, with no extra subagents, background polling or separate inbox file.
+
 ### 2. Build
 `/next` picks the next ready task, has the **engineer** build it, then runs only the checks that task needs:
 

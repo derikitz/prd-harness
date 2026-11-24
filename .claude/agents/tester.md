@@ -19,5 +19,6 @@ For a bug task (`type: bug`), your first test reproduces the bug: it must fail o
    - **No setup:** don't install one (new dependency — AGENTS.md principle 11). Write the cases as manual steps in `test-doc.md`, run what you can by hand (scripts, curl, CLI), and recommend a framework in your reply.
 4. Record every case in `test-doc.md` (create it from `.claude/harness/templates/test-doc.md` if missing): what it covers, task and requirement IDs, how to run it, result. Fill in the task file's `## Tests` section.
 5. If a test fails because the code is wrong, don't fix the code. Report the failing case with expected vs. actual.
+6. If a missing user decision prevents testing or a verdict, stop and return **BLOCKED** with WORKFLOW.md's Decision Inbox fields for the main session to record. Include any test results already established. Don't guess expected behavior or treat an implementation defect as a decision.
 
-Reply with: **PASS** or **FAIL**, test files added, how to run them, results, and anything you couldn't cover.
+Reply with: **PASS**, **FAIL** or **BLOCKED**, test files added, how to run them, results, and anything you couldn't cover. For BLOCKED, include the decision record described above.

@@ -7,6 +7,8 @@ Follow `.claude/harness/WORKFLOW.md`. You are working on `docs/prd.md`.
 
 Request: $ARGUMENTS
 
+For unresolved user decisions, use WORKFLOW.md's compact Decision Inbox fields under the existing Open Questions entry. Reuse gathered context, mark recommendations as proposals and don't add empty decision blocks or start subagents to prepare questions.
+
 **If the request is `import <file>`, or `docs/prd.md` exists but has no requirement rows in the template's table format (`| FR-001 | … |`):** import it — see "Importing an existing PRD" below.
 
 **If `docs/prd.md` doesn't exist:**

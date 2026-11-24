@@ -55,6 +55,7 @@ Priority: Must / Should / Could / Won't (MoSCoW). Status: draft / approved / don
 | M1 | | |
 
 ## 9. Open Questions
+<!-- For a decision, use WORKFLOW.md's Decision Inbox fields under its question entry. Keep unresolved entries unchecked; recommendations are proposals, not approvals. -->
 - [ ]
 
 ## 10. Changelog
