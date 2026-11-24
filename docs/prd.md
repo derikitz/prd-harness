@@ -1,21 +1,22 @@
 ---
 title: Harness scenario checks
-version: 0.1
+version: 0.2
 status: approved
 updated: 2026-11-24
 ---
 
 # PRD: Harness scenario checks
 
-This scoped record covers the requested first repeatable scenario; it is not a retrospective specification of the whole package.
+This scoped record covers the requested repeatable scenarios; it is not a retrospective specification of the whole package.
 
 ## Goals and scope
-Make approved-requirement changes repeatable to exercise, with local file assertions and a separate human assessment of conversational behavior. Further scenarios and automated host interaction are outside this increment.
+Make approved-requirement changes and missing-decision parking repeatable to exercise, with local file assertions and a separate human assessment of conversational behavior. Automated host interaction and Git worktree parking are outside these increments.
 
 ## Functional Requirements
 | ID | Requirement | Priority | Acceptance criteria | Status |
 |---|---|---|---|---|
 | FR-001 | A maintainer can prepare and check an isolated approved-requirement scenario. | Must | The exercise includes pending, declined and approved checkpoints, scripted replies, task states spanning all five folders, and an independent dependent requirement. Checks reject premature edits, unrelated changes and invalid PRD history; the runbook checks preview/consent ordering separately. | approved |
+| FR-002 | A maintainer can exercise a missing user decision during engineering or review in an isolated project without Git. | Must | Separate role fixtures and initial/parked checkpoints check an open Decision Inbox record, blocked task state, released role fields, preserved findings/progress/criteria and untouched PRD/WBS/source/unrelated tasks. The live runbook checks reviewer write boundaries, BLOCKED rather than false PASS, and routing to questions separately. | approved |
 
 ## Non-Functional Requirements
 | ID | Category | Requirement | How it's measured | Status |
@@ -29,3 +30,4 @@ Synthetic fixture data only. No credentials, real accounts, deployments or appli
 | Date | Version | Change | Affected IDs |
 |---|---|---|---|
 | 2026-11-24 | 0.1 | Record the user-authorized first scenario and opt-in live exercise. | FR-001, NFR-001 |
+| 2026-11-24 | 0.2 | Add the user-authorized decision-blocker scenario; first scenario unchanged. | FR-002 |

@@ -244,7 +244,7 @@ function main(args) {
   return command === 'prepare' ? prepare(runDir, option) : check(runDir, option);
 }
 
-module.exports = { prepare, check, snapshot, checkApprovedPrd, main };
+module.exports = { prepare, check, snapshot, writeProject, checkApprovedPrd, main };
 
 if (require.main === module) {
   try {

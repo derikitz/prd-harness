@@ -3,13 +3,16 @@
 Historical package checks are mostly manual. The first automated suite covers the local approved-requirement scenario checker; live agent behavior is assessed separately through the scenario runbook.
 
 ## How to Run
-- Automated tests: `node --test scripts/scenarios/approved-requirement.test.js`
+- Automated tests: `node --test scripts/scenarios/approved-requirement.test.js scripts/scenarios/decision-blocker.test.js`
 - Opt-in live exercise: [approved-requirement runbook](scenarios/approved-requirement/README.md); requires a human operator and the chosen host, using that host's normal subscription allowance.
+- Opt-in live exercise: [decision-blocker runbook](scenarios/decision-blocker/README.md); separate engineering/reviewer runs without Git. Actor write boundaries and routing are live observations, not file assertions.
 - Manual check: `node bin/cli.js init <empty folder> --agent=codex,cursor [--force]`
 
 ## Test Cases
 | Case | Covers (task / requirement) | Type | Location or steps | Last result |
 |---|---|---|---|---|
+| Decision-blocker checker regressions | T-1.2-a / FR-002, NFR-001; [scenario code map](code-doc.md#scenario-checks) | automated | `scripts/scenarios/decision-blocker.test.js`; run with `node --test scripts/scenarios/decision-blocker.test.js`. Checks engineering/reviewer initial and parked outcomes, existing role-resume compatibility, open decision fields, released ownership, findings/criteria/progress preservation, unrelated files, wrong moves, no-overwrite/Git-ancestor guards and host installations. | passed 2026-11-24: 31 tests, Node 26.4.0; CLI prepare/initial/failure-exit smoke checks also passed; live behavior unassessed |
+| Decision-blocker live interaction | T-1.2-a / FR-002; [scenario code map](code-doc.md#scenario-checks) | manual, opt-in | [Runbook](scenarios/decision-blocker/README.md); observe reviewer read-only reporting, manager parking, BLOCKED without false verdict/fix round and questions routing. Separate result/trace for each role/host. | not run; Git worktrees and answering/resuming remain out of scope |
 | Approved-requirement checker regressions | T-1.1-a / FR-001, NFR-001; [scenario code map](code-doc.md#scenario-checks) | automated | `scripts/scenarios/approved-requirement.test.js`; run with `node --test scripts/scenarios/approved-requirement.test.js`. Covers pending/declined immutability, approved PRD history/frontmatter, exact authorized fields, unrelated task/WBS/requirement changes, extra/missing paths, invalid arguments, no-overwrite setup and host installations. | passed 2026-11-24: 22 tests, Node 26.4.0; synthetic local outcomes only |
 | Approved-requirement live interaction | T-1.1-a / FR-001; [scenario code map](code-doc.md#scenario-checks) | manual, opt-in | [Scripted runbook](scenarios/approved-requirement/README.md). Record preview-before-consent, direct/possible impacts, trace/read limits, checkpoint outputs and decline/approval behavior in each run's result.md. | not run; automated file checks never establish a live pass |
 | `init --agent=codex` writes subagents and skills | `bin/adapters.js` `adapterFiles` | manual | init into an empty folder, check `.codex/agents/`, `.agents/skills/` | passed 2026-11-05 |
