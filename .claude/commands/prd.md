@@ -9,6 +9,8 @@ Request: $ARGUMENTS
 
 For unresolved user decisions, use WORKFLOW.md's compact Decision Inbox fields under the existing Open Questions entry. Reuse gathered context, mark recommendations as proposals and don't add empty decision blocks or start subagents to prepare questions.
 
+If the user asks to remember a working preference, or one clearly recurred in this conversation, follow `.claude/harness/preferences.md` on demand at a natural pause after the PRD work. Don't turn product requirements into local overrides or repeat preference offers during the interview.
+
 **If the request is `import <file>`, or `docs/prd.md` exists but has no requirement rows in the template's table format (`| FR-001 | … |`):** import it — see "Importing an existing PRD" below.
 
 **If `docs/prd.md` doesn't exist:**

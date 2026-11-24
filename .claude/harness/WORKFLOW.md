@@ -44,6 +44,9 @@ After a fix requested by a checker, testing runs again, followed by security for
 ## Requirement Impact Preview
 Before a requirement edit in an existing PRD, `/prd` and `/questions` read `.claude/harness/impact-preview.md` on demand to preview affected deliverables/tasks before any required confirmation. Other commands do not load it. The preview is read-only and preserves the existing approval and reconciliation rules.
 
+## Learning Working Preferences
+When the user asks to remember a project working preference, or one clearly recurs in the current conversation, the main session reads `.claude/harness/preferences.md` on demand. It offers at most one scoped standing rule at a natural pause and saves only with explicit authorization in the existing `local.md` sections. Product decisions stay in the PRD/tasks; read-only commands stay read-only. No history scans or extra agents.
+
 ## Decision Inbox
 The inbox is a view of PRD Open Questions and tasks blocked by `decision`, surfaced by `/status` and answered through `/questions`. There is no separate inbox file or background scan.
 

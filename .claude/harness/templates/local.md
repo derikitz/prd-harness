@@ -4,6 +4,8 @@ This file belongs to this project — `prd-harness init --force` never overwrite
 
 Instructions here **override the kit's defaults**. `AGENTS.md` stays the coding rules. Leave a section empty to use the defaults.
 
+The main session may save a confirmed project working preference in the relevant section below, using `.claude/harness/preferences.md` on demand. Keep bullets short and scoped; one-off product/task decisions belong in the PRD or task records. Don't add unconfirmed inferred preferences.
+
 <!-- Examples:
 ## tester
 - Use Vitest. Put tests next to the file as `*.test.ts`. Run with `npm test`.

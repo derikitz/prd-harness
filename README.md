@@ -212,6 +212,8 @@ Put project-specific changes in **`.claude/harness/local.md`** — not in the ki
 - /next: never commit — leave changes staged for me.
 ```
 
+You can also ask the main session to remember a working preference for this project. If a preference clearly recurs in the current conversation, it may offer once to save a scoped rule in `local.md`, showing the exact wording and waiting for confirmation. An explicit request to save the exact rule already supplies that authorization. Future sessions reuse it through the existing local overrides. One-off decisions stay in task records, product rules stay in the PRD, and read-only commands don't save preferences. The saving instructions load on demand, with no history mining or extra agents; unrelated customizations and Codex model settings are preserved.
+
 ## Updating
 
 Re-run `init` with `--force` in a project to replace the kit's files with the latest version:
