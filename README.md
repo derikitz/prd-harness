@@ -127,7 +127,7 @@ In a git repo, every finished task becomes **one commit** — `T-1.2-a: Login fo
 `/bug <what's wrong>` logs a bug as a `B-001` task linked to the requirement it breaks — no planning round needed. Bugs go ahead of feature work of the same priority, and the tester adds a regression test for each.
 
 ### 4. Track
-- `/status` — the board, what's next, progress per milestone, and traceability gaps.
+- `/status` — a short project briefing: progress, what needs you, what can continue and one recommended next command. It uses one board scan, relevant PRD sections and at most three task files, with no subagents. Work recommendations default to one task or role step; subscription tier and remaining quota aren't inferred. Milestone progress is included when its mapping is already available.
 - `npx prd-harness status` — the same board and gaps from your terminal, computed by a script: instant, and uses no tokens.
 - `/security` — a full-project security audit; run it before each release.
 
@@ -157,7 +157,7 @@ Customize any agent — its model, your test framework, conventions — in `.cla
 | `/auto [--limit=<n>]` | Claude Code and Codex only: run `/next` on up to `n` ready tasks in a row (default 2) |
 | `/next-engineer`, `/next-testers`, `/next-security`, `/next-reviewer` | Run one role on up to two eligible tasks. Each accepts `--limit=<n>`. Available in Claude Code and Codex. |
 | `/bug <what's wrong>` | Log a bug as a task linked to the requirement it breaks |
-| `/status` | Board summary and gaps (read-only) |
+| `/status` | Concise project briefing with decisions needing attention and the recommended next step (read-only, no subagents) |
 | `/security [area]` | Full security audit; schedule fixes as WBS work |
 | `/check-sec [full or chapter]` | OWASP ASVS 5.0 check at your PRD's level — run it whenever you like; it never runs during `/next` |
 | `/check-soc2 [full]` | SOC 2 readiness check: what the code supports, what's missing, and the evidence only you can provide |

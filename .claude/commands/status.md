@@ -1,14 +1,19 @@
 ---
-description: Show the task board and traceability gaps (read-only)
+description: Give a concise project briefing with progress, decisions needing attention and the recommended next step (read-only)
 ---
 
-Follow `.claude/harness/WORKFLOW.md`. Don't change any files.
+Follow `.claude/harness/WORKFLOW.md` and the All agents and Commands sections of `.claude/harness/local.md` if present. Don't change any files, start work or request approvals.
 
-1. Run `node .claude/harness/board.js` and show its output as-is: the board, the ready tasks in `/next` order, and the gaps. (If Node isn't available, work these out by reading `tasks/*/`, `docs/prd.md` and `docs/wbs.md`.)
-2. Add only what the script can't tell:
-   - In Codex, render the role commands from the board with the skill prefix, for example `$next-testers --resume T-1.2-a`.
-   - **Progress per milestone:** done vs. total tasks for each milestone in `docs/prd.md` (match its requirement IDs to the tasks' `requirements`).
-   - **Open questions** in the PRD. If any remain, or tasks are blocked on a decision, suggest `/questions` (Codex: `$questions`) to answer them in succession.
-   - For each gap, one line on how to fix it (usually `/wbs`, `/tasks` or moving a file).
+## Gather once
+1. Run `node .claude/harness/board.js` once. Reuse its counts, priority order, blocked-task reasons, role handoffs and gaps; don't repeat the scan with `--json` or read the whole task board yourself. A failed command must be reported with its actual error. If Node isn't available, say the scripted summary is unavailable; inspect only the records allowed below and label totals/order you can't establish as unknown.
+2. Read only the Open Questions and Milestones sections of `docs/prd.md` if present. Ignore empty template placeholders and resolved questions. Don't read the code map, source code, test reports, full PRD/WBS or Git history for a routine briefing.
+3. If the board's reason is too vague to explain a blocker or the next step, read the relevant Context, Progress, Notes and latest Log entries from **at most three task files total**, prioritizing decision blockers and the next recommended task. Reuse records already available in the conversation. Don't launch subagents, audits, tests, interviews or background polling. If more detail needs investigation, name the uncertainty and suggest the appropriate command instead of expanding this briefing.
 
-Keep it short.
+## Brief the user
+4. Aim for 200 words or fewer. Summarize rather than reproducing the full board:
+   - **Progress:** give the exact board counts. Summarize changes since an earlier snapshot only when that snapshot is already in this conversation; otherwise call this a current snapshot, not a report of what changed. `done` means recorded complete on the board, not independently reverified. Include milestone progress only when its requirement-to-task mapping is already available; otherwise omit the percentage rather than scanning all task files.
+   - **Needs you:** surface decisions, approval gates, missing secrets or external blockers with task/requirement IDs and one sentence on what is needed. Route unresolved PRD questions and decision blockers to `/questions`; name required secret setup without asking the user to paste secrets. An approval gate is a request to review the named task, never permission to proceed. If nothing needs the user, say so.
+   - **Can continue:** identify the first eligible role handoff or ready task in the board's order that doesn't need approval. Keep active claims separate: never suggest resuming a claimed role until its previous session has ended. State when all work is waiting or complete; don't invent useful work to keep agents busy.
+   - **Recommendation:** give one concrete next command and why. Prioritize a blocking decision or approval, stale requirements (`/wbs` then `/tasks` as appropriate), then eligible work. If a human blocker leaves independent work available, mention both. Surface gaps that could invalidate the recommendation before suggesting execution.
+5. Show at most three entries per category and give the count of additional entries when known. Don't hide that more gaps or blockers exist. If important evidence is missing, say what couldn't be established. In Codex, render commands with the skill prefix, e.g. `$questions`, `$tasks`, `$next T-1.2-a` or `$next-testers --limit=1`.
+6. Offer a single-task or single-role invocation for work recommendations (role commands: `--limit=1` where supported), never `/auto` or parallel sessions by default. Don't infer subscription tier, remaining quota or a safe number of concurrent agents. These limits bound briefing work; they don't guarantee any subscription allowance. Keep the full deterministic board available through `node .claude/harness/board.js` or `npx prd-harness status` without automatically running either again.
