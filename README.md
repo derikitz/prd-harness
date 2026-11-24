@@ -132,6 +132,7 @@ In a git repo, every finished task becomes **one commit** — `T-1.2-a: Login fo
 
 ### 4. Track
 - `/status` — a short project briefing: progress, what needs you, what can continue and one recommended next command. It uses one board scan, relevant PRD sections and at most three task files, with no subagents. Work recommendations default to one task or role step; subscription tier and remaining quota aren't inferred. Milestone progress is included when its mapping is already available.
+- `/demo M1` (Codex: `$demo M1`) — prepare a short walkthrough for a milestone against its original user goal, with steps to try, recorded check evidence and known limitations. It reads at most three task bodies, starts no agents and doesn't run the application or checks. Recorded completion stays separate from demonstrating the flow live or accepting the milestone. Your feedback can lead to `/bug`, `/prd` or `/questions`.
 - `npx prd-harness status` — the same board and gaps from your terminal, computed by a script: instant, and uses no tokens.
 - `/security` — a full-project security audit; run it before each release.
 
@@ -162,6 +163,7 @@ Customize any agent — its model, your test framework, conventions — in `.cla
 | `/next-engineer`, `/next-testers`, `/next-security`, `/next-reviewer` | Run one role on up to two eligible tasks. Each accepts `--limit=<n>`. Available in Claude Code and Codex. |
 | `/bug <what's wrong>` | Log a bug as a task linked to the requirement it breaks |
 | `/status` | Concise project briefing with decisions needing attention and the recommended next step (read-only, no subagents) |
+| `/demo [milestone ID]` | Milestone walkthrough with steps to try, recorded checks and limitations (on demand, read-only, no subagents) |
 | `/security [area]` | Full security audit; schedule fixes as WBS work |
 | `/check-sec [full or chapter]` | OWASP ASVS 5.0 check at your PRD's level — run it whenever you like; it never runs during `/next` |
 | `/check-soc2 [full]` | SOC 2 readiness check: what the code supports, what's missing, and the evidence only you can provide |

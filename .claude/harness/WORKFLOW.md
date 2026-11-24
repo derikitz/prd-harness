@@ -100,5 +100,6 @@ The main session acts as project manager: it owns the PRD, WBS and task board, a
 | `/check-sec [full or chapter]` | On demand, not part of `/next`: OWASP ASVS 5.0 check at the PRD's level, results in `docs/compliance.md` |
 | `/check-soc2 [full]` | On demand, not part of `/next`: SOC 2 readiness (not certification), results in `docs/compliance.md` |
 | `/status` | Concise project briefing: progress, decisions needing attention and the recommended next step (read-only, no subagents) |
+| `/demo [milestone ID]` | Prepare a milestone walkthrough linked to goals, recorded checks and limitations (on demand, read-only, no subagents) |
 
 Tips for keeping usage down are in `.claude/harness/parallel.md`.

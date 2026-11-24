@@ -45,3 +45,4 @@ Follow `.claude/harness/WORKFLOW.md`, and read `.claude/harness/parallel.md` for
    5. Commit: `<id>: <title> (<requirement IDs>)`, e.g. `T-1.2-a: Login form (FR-003)`. Don't push. Then run `node .claude/harness/board.js unlock`.
    6. Clean up: in the worktree, `git checkout --detach` (it stays for this session's next task); then in the main checkout, `git branch -D task/<id>` (its changes are in the squash commit).
 8. **Report** in a few lines: the task, the outcome, the commit, files changed, the tasks other sessions are working on, and the next ready task.
+   - If the completed task's milestone is already known in this conversation, offer `/demo <milestone ID>` (Codex: `$demo <milestone ID>`) to try the resulting flow against its goal. Don't scan other tasks to decide whether to offer it, run it automatically or claim the whole milestone is complete.
