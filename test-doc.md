@@ -1,14 +1,17 @@
 # Tests
 
-This package has no automated tests yet. Checks so far were manual: `init` run against temporary folders.
+Historical package checks are mostly manual. The first automated suite covers the local approved-requirement scenario checker; live agent behavior is assessed separately through the scenario runbook.
 
 ## How to Run
-- All tests: none yet
+- Automated tests: `node --test scripts/scenarios/approved-requirement.test.js`
+- Opt-in live exercise: [approved-requirement runbook](scenarios/approved-requirement/README.md); requires a human operator and the chosen host, using that host's normal subscription allowance.
 - Manual check: `node bin/cli.js init <empty folder> --agent=codex,cursor [--force]`
 
 ## Test Cases
 | Case | Covers (task / requirement) | Type | Location or steps | Last result |
 |---|---|---|---|---|
+| Approved-requirement checker regressions | T-1.1-a / FR-001, NFR-001; [scenario code map](code-doc.md#scenario-checks) | automated | `scripts/scenarios/approved-requirement.test.js`; run with `node --test scripts/scenarios/approved-requirement.test.js`. Covers pending/declined immutability, approved PRD history/frontmatter, exact authorized fields, unrelated task/WBS/requirement changes, extra/missing paths, invalid arguments, no-overwrite setup and host installations. | passed 2026-11-24: 22 tests, Node 26.4.0; synthetic local outcomes only |
+| Approved-requirement live interaction | T-1.1-a / FR-001; [scenario code map](code-doc.md#scenario-checks) | manual, opt-in | [Scripted runbook](scenarios/approved-requirement/README.md). Record preview-before-consent, direct/possible impacts, trace/read limits, checkpoint outputs and decline/approval behavior in each run's result.md. | not run; automated file checks never establish a live pass |
 | `init --agent=codex` writes subagents and skills | `bin/adapters.js` `adapterFiles` | manual | init into an empty folder, check `.codex/agents/`, `.agents/skills/` | passed 2026-11-05 |
 | Codex model prompt saves and reuses answers | `bin/cli.js` `askCodexModels`, `saveCodexModels` | manual | run init with typed answers, re-run with `--force`, check `local.md` and `model =` lines | passed 2026-11-05 |
 | `--force` keeps a same-named file the project wrote | `bin/cli.js` `isKitFile` | manual | edit a generated skill/agent file, re-run with `--force` | passed 2026-11-05 |
@@ -68,7 +71,7 @@ Actual input, output, cached tokens and subscription usage were unavailable. A s
 - `/status` live briefing: check an empty board, independent ready work alongside a decision blocker, approval gates, stale requirements, waiting/claimed roles, more than three blockers/gaps, missing Node and a failed board scan. Verify one scan, at most three task-file reads, no subagents or writes, concise evidence-based recommendations, no invented history/milestone totals, Codex command prefixes and a single-task/role default. Installation and empty-board smoke checks passed; actual token/quota use and compliance with the instruction limits have not been measured.
 - `/questions` live conversation: use a PRD with draft/approved requirements and open questions plus decision-, secret- and external-blocked tasks. Check blocker-first ordering, shared-question deduplication, one question per turn, free-text answers, partial answers, skip/defer/stop, immediate persistence and interruption/resumption. Confirm approved changes wait for explicit confirmation, Changelog Affected IDs flag stale tasks, task state stays unchanged and completed decisions become resumption reminders. Only installation and generated instruction preservation have been verified.
 - Interactive command discovery in the Codex client, a live Claude Code run, and recovery from an interruption during the merge itself. The cross-session exercise interrupted testing.
-- `bin/cli.js` `init`: no automated tests for any step, including `--force` overwrite rules and what is never overwritten (`AGENTS.md`, `CLAUDE.md`, `.gitignore`, `local.md`).
+- `bin/cli.js` `init`: scenario preparation now provides limited automated installation coverage. `--force` overwrite rules and preservation of existing `AGENTS.md`, `CLAUDE.md`, `.gitignore` and `local.md` still have only the manual checks recorded above.
 - `askCodexModels` / `savedCodexModels` / `saveCodexModels`: only checked with simulated typing, not in a real terminal; `local.md` section parsing and replacing could corrupt other sections on unusual input (CRLF files, a missing trailing newline).
 - `isKitFile`: decides which existing files `--force` may replace; a wrong answer either overwrites a user's file or leaves the kit's stale.
 - Generated Cursor outputs have not been exercised in a live Cursor session.
