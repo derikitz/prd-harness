@@ -19,16 +19,16 @@ For unresolved user decisions, use WORKFLOW.md's compact Decision Inbox fields u
 5. Show a short summary of the requirements and ask the user which to mark `approved`. If open questions remain, offer `/questions` to work through them one at a time.
 
 **If it exists:**
-1. Apply the requested change. If no change was given, review the PRD for gaps — vague requirements, missing acceptance criteria, unresolved open questions — and propose fixes.
-2. Changing an `approved` requirement needs the user's confirmation. Bump the version and add a Changelog row whose Affected IDs list every changed requirement ID — the board script uses that column to find tasks written against the old version.
-3. Search `docs/wbs.md` and `tasks/` for the affected requirement IDs, list what's impacted (by task folder: todo/blocked tasks get amended, started or done ones get a follow-up task), and suggest `/wbs` then `/tasks`.
+1. Prepare the requested change without editing the requirement yet. If no change was given, review the PRD for gaps — vague requirements, missing acceptance criteria, unresolved open questions — and propose fixes.
+2. For a concrete requirement proposal, follow the Requirement Impact Preview in `.claude/harness/impact-preview.md` (read it on demand) before applying it, including additions and drops. Show the before/after behavior, affected deliverables/tasks and possible dependency effects. Changing an `approved` requirement needs the user's confirmation after that preview unless explicit confirmation already covers the exact change.
+3. Apply the authorized change. Bump the version and add a Changelog row whose Affected IDs list every changed requirement ID — the board script uses that column to find tasks written against the old version. Reuse the preview's lookup to summarize what needs amendment or a follow-up, and suggest `/wbs` then `/tasks`. If the user defers or declines, leave the requirements and downstream records unchanged; don't log the proposed requirement as applied.
 4. If unresolved open questions remain, offer `/questions` to work through them one at a time.
 
 ## Importing an existing PRD
 The goal is a one-time conversion: afterwards `docs/prd.md` is the only source of truth and no agent reads the original again.
 1. **Protect the original.** If it *is* `docs/prd.md`, ask the user before renaming it to `docs/prd.source.md`. Never edit or delete the original.
 2. **Read it once.** Long files: read by section (or 20 PDF pages at a time) instead of all at once. If you can't read the format (e.g. `.docx`), ask the user to export it as Markdown or PDF. If the source is a WBS or backlog rather than a PRD, derive the requirements from its deliverables. If it holds both a PRD and a WBS (e.g. `PRD & WBS.md`), import only the requirements part — leave the breakdown for `/wbs import`, and use it only to resolve `src:` references, not to add requirements.
-3. **Convert into the template** (`.claude/harness/templates/prd.md`), or merge into `docs/prd.md` if it's already in template format:
+3. **Convert into the template** (`.claude/harness/templates/prd.md`), or merge into `docs/prd.md` if it's already in template format. Before applying semantic requirement changes to an existing PRD, follow the Requirement Impact Preview in `.claude/harness/impact-preview.md` (read it on demand) and its authorization gate; a format-only conversion doesn't need the preview:
    - Give every requirement an `FR-`/`NFR-` ID (continue after the highest existing one when merging). Keep the original's ID or section in the row, e.g. `(src: REQ-12)`, so people can trace back.
    - Keep each requirement's meaning and wording. Make rows self-contained — no "see the original doc" — but don't copy narrative prose that no requirement needs.
    - Missing pieces (acceptance criteria, priority, Security and Privacy) go under Open Questions — don't invent them. Duplicates or conflicts with existing requirements: list them and ask.

@@ -41,6 +41,9 @@ If the project already has a PRD or WBS in its own format, convert it once with 
 
 After a fix requested by a checker, testing runs again, followed by security for high-risk tasks and then final review. This also applies to a behavior-changing fix on a low-risk task. A correction limited to explanatory text can return directly to the requesting checker and continue through the remaining checks.
 
+## Requirement Impact Preview
+Before a requirement edit in an existing PRD, `/prd` and `/questions` read `.claude/harness/impact-preview.md` on demand to preview affected deliverables/tasks before any required confirmation. Other commands do not load it. The preview is read-only and preserves the existing approval and reconciliation rules.
+
 ## Decision Inbox
 The inbox is a view of PRD Open Questions and tasks blocked by `decision`, surfaced by `/status` and answered through `/questions`. There is no separate inbox file or background scan.
 

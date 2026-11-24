@@ -108,6 +108,8 @@ You approve the PRD before anything is built. When requirements change, run `/pr
 
 The **decision inbox** uses those same records. When work or a check needs a user decision, the team records a short question, why it blocks work, affected IDs, known options and a recommendation under task Notes (or PRD Open Questions during planning). `/status` surfaces what needs you; `/questions` uses the prepared context and saves your answer. Recommendations stay proposals until you decide. Recording a decision uses the current agent's context, with no extra subagents, background polling or separate inbox file.
 
+**See the impact before changing scope.** When `/prd` or an answer in `/questions` would change an existing PRD's requirements, the team first previews the proposed behavior, affected deliverables and tasks, and possible effects on immediate dependents. Unstarted tasks can be amended; started or completed work may need follow-ups. The preview instructions load on demand and use planning metadata and at most three relevant task bodies, with no subagents or code audit. It states what's unverified, preserves approval gates and leaves reconciliation to `/wbs` then `/tasks` after the change is authorized.
+
 ### 2. Build
 `/next` picks the next ready task, has the **engineer** build it, then runs only the checks that task needs:
 
