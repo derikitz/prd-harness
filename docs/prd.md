@@ -1,6 +1,6 @@
 ---
 title: Harness scenario checks
-version: 0.4
+version: 0.5
 status: approved
 updated: 2026-11-26
 ---
@@ -10,7 +10,7 @@ updated: 2026-11-26
 This scoped record covers the requested repeatable scenarios; it is not a retrospective specification of the whole package.
 
 ## Goals and scope
-Make requirement changes, decision parking, interrupted question sessions and project briefings repeatable to exercise, with local file assertions and a separate human assessment of conversational behavior. Automated host interaction and Git worktree parking are outside these increments.
+Make requirement changes, decision parking, interrupted question sessions, project briefings and milestone walkthroughs repeatable to exercise, with local file assertions and a separate human assessment of conversational behavior. Automated host interaction and Git worktree parking are outside these increments.
 
 ## Functional Requirements
 | ID | Requirement | Priority | Acceptance criteria | Status |
@@ -19,6 +19,7 @@ Make requirement changes, decision parking, interrupted question sessions and pr
 | FR-002 | A maintainer can exercise a missing user decision during engineering or review in an isolated project without Git. | Must | Separate role fixtures and initial/parked checkpoints check an open Decision Inbox record, blocked task state, released role fields, preserved findings/progress/criteria and untouched PRD/WBS/source/unrelated tasks. The live runbook checks reviewer write boundaries, BLOCKED rather than false PASS, and routing to questions separately. | approved |
 | FR-003 | A maintainer can exercise interruption and resumption of a question session. | Must | Initial, answered, interrupted and resumed checkpoints verify shared PRD/task answer persistence, dated deferral, unchanged skipped/stopped/resolved questions, valid PRD history, unchanged task ownership/status and a fresh-session read-only checkpoint. The live runbook separately observes one-at-a-time questioning and no repeated resolved questions. | approved |
 | FR-004 | A maintainer can exercise a read-only project briefing against a mixed board. | Must | A fixture includes decision/secret/external blockers, a gated task, independent ready work, waiting and claimed roles, and recorded completion. Initial/briefed file checks enforce complete project immutability; operator-only board evidence and a live runbook assess counts, actionable recommendations, no unsafe resumption, overflow summaries and bounded reads without claiming file checks validate the response. | approved |
+| FR-005 | A maintainer can exercise a milestone walkthrough with incomplete and uneven evidence. | Must | A selected milestone has a documented partial flow, blocked/stale work, more tasks than its evidence-read cap, missing required check records and a done requirement with no task coverage. Initial/walkthrough checks protect all project state; operator evidence and a live runbook separately assess scope, expected results, attribution, limitations, feedback and no live execution or milestone acceptance. | approved |
 
 ## Non-Functional Requirements
 | ID | Category | Requirement | How it's measured | Status |
@@ -35,3 +36,4 @@ Synthetic fixture data only. No credentials, real accounts, deployments or appli
 | 2026-11-24 | 0.2 | Add the user-authorized decision-blocker scenario; first scenario unchanged. | FR-002 |
 | 2026-11-26 | 0.3 | Add the user-authorized interrupted question-session scenario without changing earlier requirements. | FR-003 |
 | 2026-11-26 | 0.4 | Add the user-authorized mixed-board briefing scenario; earlier requirements unchanged. | FR-004 |
+| 2026-11-26 | 0.5 | Add the user-authorized incomplete-evidence milestone scenario; earlier requirements unchanged. | FR-005 |
