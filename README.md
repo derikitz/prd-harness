@@ -278,7 +278,7 @@ prd-harness init ../some-test-project
 npm pack --dry-run               # check what will be published
 ```
 
-Repeatable scenarios cover [approved-requirement changes](scenarios/approved-requirement/README.md), [missing decisions during engineering or review](scenarios/decision-blocker/README.md) and [interrupted question sessions](scenarios/interrupted-questions/README.md). Run `node --test scripts/scenarios/approved-requirement.test.js scripts/scenarios/decision-blocker.test.js scripts/scenarios/interrupted-questions.test.js` for the local checker regressions; they make no model/network calls. Each optional live conversation uses a separately prepared fixture in your chosen host and is assessed separately. These are maintainer tools in the repository, not installed project commands.
+Repeatable scenarios cover [approved-requirement changes](scenarios/approved-requirement/README.md), [missing decisions during engineering or review](scenarios/decision-blocker/README.md), [interrupted question sessions](scenarios/interrupted-questions/README.md) and [project briefings with mixed work](scenarios/project-briefing/README.md). Run `node --test scripts/scenarios/approved-requirement.test.js scripts/scenarios/decision-blocker.test.js scripts/scenarios/interrupted-questions.test.js scripts/scenarios/project-briefing.test.js` for the local checker regressions; they make no model/network calls. Each optional live conversation uses a separately prepared fixture in your chosen host and is assessed separately. These are maintainer tools in the repository, not installed project commands.
 
 ### Releasing
 Releases are published to npm by GitHub Actions (`.github/workflows/publish.yml`) when a version tag is pushed:
