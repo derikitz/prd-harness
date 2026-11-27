@@ -1,16 +1,18 @@
 ---
 title: Harness scenario checks
-version: 0.6
+version: 0.8
 status: approved
-updated: 2026-11-26
+updated: 2026-11-27
 ---
 
 # PRD: Harness scenario checks
 
-This scoped record covers the requested repeatable scenarios; it is not a retrospective specification of the whole package.
+This scoped record covers the requested repeatable scenarios and coordinator finalization; it is not a retrospective specification of the whole package.
 
 ## Goals and scope
 Make requirement changes, decision parking, interrupted question sessions, project briefings, milestone walkthroughs and confirmed preferences repeatable to exercise, with local file assertions and a separate human assessment of conversational behavior. Automated host interaction and Git worktree parking are outside these increments.
+
+The coordinator increment makes the main session responsible for finishing task bookkeeping, scoped commits and owned cleanup, including accumulated task/WBS/notes changes across runs that specialists omitted. Publication remains a separately scoped action requiring a clear destination and authorization; this does not authorize pushing or releasing the current repository.
 
 ## Functional Requirements
 | ID | Requirement | Priority | Acceptance criteria | Status |
@@ -21,6 +23,7 @@ Make requirement changes, decision parking, interrupted question sessions, proje
 | FR-004 | A maintainer can exercise a read-only project briefing against a mixed board. | Must | A fixture includes decision/secret/external blockers, a gated task, independent ready work, waiting and claimed roles, and recorded completion. Initial/briefed file checks enforce complete project immutability; operator-only board evidence and a live runbook assess counts, actionable recommendations, no unsafe resumption, overflow summaries and bounded reads without claiming file checks validate the response. | approved |
 | FR-005 | A maintainer can exercise a milestone walkthrough with incomplete and uneven evidence. | Must | A selected milestone has a documented partial flow, blocked/stale work, more tasks than its evidence-read cap, missing required check records and a done requirement with no task coverage. Initial/walkthrough checks protect all project state; operator evidence and a live runbook separately assess scope, expected results, attribution, limitations, feedback and no live execution or milestone acceptance. | approved |
 | FR-006 | A maintainer can exercise confirmation, decline and cross-session reuse of a scoped working preference. | Must | Pending/declined states stay unchanged; saved state permits one dated rule under the real Commands section of local.md, preserving comments, CRLF, Unicode, model settings and unrelated project records. Validated exclusive capture protects reused/one-off checkpoints; live observations separately assess consent, scoped application, fresh context and no duplicate confirmation or persistence of exceptions. | approved |
+| FR-007 | The main session owns authorized task finalization, including moved board documents, residual bookkeeping and cleanup. | Must | A read-only resolver identifies a unique current task and its matching tracked index/HEAD paths by exact frontmatter ID. At entry and completion/parking/handoff, the coordinator reconciles accumulated workflow-owned task, WBS and documentation changes across runs, including blocked/new tasks and notes outside docs/. Include related records in the task commit or a separate attributed bookkeeping commit when implementation is already committed or work is parked. Inspect staged/unstaged/untracked changes, preserve other sessions' changes and unknown ownership, isolate shared-file hunks, respect manual-commit overrides and never commit unfinished implementation as bookkeeping. Recover without duplicate commits and report unresolved records explicitly. Publication requires explicit destination/scope and does not imply an npm release. | approved |
 
 ## Non-Functional Requirements
 | ID | Category | Requirement | How it's measured | Status |
@@ -39,3 +42,5 @@ Synthetic fixture data only. No credentials, real accounts, deployments or appli
 | 2026-11-26 | 0.4 | Add the user-authorized mixed-board briefing scenario; earlier requirements unchanged. | FR-004 |
 | 2026-11-26 | 0.5 | Add the user-authorized incomplete-evidence milestone scenario; earlier requirements unchanged. | FR-005 |
 | 2026-11-26 | 0.6 | Add the user-authorized confirmed-preference scenario, completing the planned six; earlier requirements unchanged. | FR-006 |
+| 2026-11-26 | 0.7 | Add the user-requested coordinator finalization and moved-task document handling; retain explicit publication authorization. | FR-007 |
+| 2026-11-27 | 0.8 | Expand coordinator ownership to accumulated shared task/WBS/notes bookkeeping across runs, with scoped recovery commits and preservation of other sessions' changes. | FR-007 |

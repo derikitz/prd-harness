@@ -13,6 +13,8 @@ Several terminals can run `/next` at once (git repos):
 - Without git, there are no worktrees: run one `/next` at a time.
 
 ## Board Script
+The main session handles finalization; read `finalization.md` on demand before parking/committing/cleanup. `node .claude/harness/board.js task-paths <id>` returns exact-ID current/index/HEAD record paths without staging anything. Use it under the existing merge lock to stage the moved document and tracked predecessor, preserving unrelated board/index changes.
+
 Role commands can claim a waiting step in an existing worktree. The JSON board lists eligible IDs under `roleQueues` and shows the current role and claim status under `inProgress`. Follow `role-runs.md` for handoffs and recovery.
 
 `node .claude/harness/board.js` (add `--json` for machine-readable output) reads the board with plain code — no tokens: counts per folder, the ready tasks in `/next` order, and traceability gaps (unlinked requirements, packages without tasks, broken IDs and dependencies, status/folder mismatches, tasks behind a PRD change). Use it instead of reading every task file. If Node isn't available, read the files directly. `claim`, `lock` and `unlock` are for `/next` (see Parallel Sessions).

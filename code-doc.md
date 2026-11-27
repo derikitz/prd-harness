@@ -5,6 +5,7 @@ This map covers scenario tooling. Existing package code is mapped only where the
 ## Stack
 - JavaScript, CommonJS; Node >=18 from package.json. Local verification uses Node 26.4.0.
 - No runtime framework or third-party dependency for scenario tooling.
+- Existing Git integration: task-path resolution is verified with Git 2.49.0.windows.1; no new package is required.
 
 ## Scenario checks
 | Item | Location | Purpose and connections |
@@ -32,6 +33,14 @@ This map covers scenario tooling. Existing package code is mapped only where the
 Maintainer scripts stay under scripts/ and are not included in the npm package. Tests use Node's built-in test runner. Scenario runs should be outside this checkout; their project subdirectory is the only live agent workspace.
 
 The two preparers repeat the small installer invocation; snapshot/file-writing helpers are reused. The decision-blocker preparer rejects Git ancestors so a fixture cannot inherit the checkout's Git state. No general scenario framework has been introduced.
+
+## Coordinator finalization
+| Item | Location | Purpose and connections |
+|---|---|---|
+| `taskPaths` | .claude/harness/board.js | Read-only exact-ID lookup for the main session: current task path, matching tracked index/HEAD paths and HEAD identity. Used by `board.js task-paths <id>` before scoped task-document staging. Rejects duplicate live copies, status/folder mismatch and tracked predecessor paths reused by a different/invalid record. |
+| `trackedTaskPaths` | .claude/harness/board.js | Find candidate task blobs in the index or a fixed HEAD revision, then confirm exact frontmatter identity without trimming blob contents. Returns only direct Markdown task files under status folders; used by taskPaths. |
+| Closeout procedure | .claude/harness/finalization.md | Main-session reconciliation of attributable shared task/WBS/notes leftovers at entry and completion/parking/handoff across runs. Includes current-task or separate bookkeeping commits, shared-file hunk isolation, manual-commit overrides, tracked moves, recoverable cleanup and separately authorized publication. Referenced by next/role runs/auto; specialists retain their write boundaries. This is an agent procedure, not an automatic Git mutation engine. |
+| Git fixture tests | scripts/task-finalization.test.js | Use isolated local repositories to verify tracked deletion/current addition staging, exact-ID filtering, read-only planning, cross-run bookkeeping-only commits and shared-document hunk isolation, plus command installation. Never publish or mutate this repository's index; do not establish live agent adherence. |
 
 ## Libraries Used
 - Node built-ins `fs`, `path`, `os`, `crypto`, `child_process`, `assert/strict` — fixture generation and assertions.

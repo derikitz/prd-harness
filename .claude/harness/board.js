@@ -3,6 +3,7 @@
 // Usage: node .claude/harness/board.js [project dir] [--json]
 //        node .claude/harness/board.js claim <task id> [--worktree session-N]    (run from the main checkout)
 //        node .claude/harness/board.js lock <task id> | unlock
+//        node .claude/harness/board.js task-paths <task id>    (read-only tracked board paths)
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
@@ -316,6 +317,79 @@ function gitCommonDir(dir) {
   }
 }
 
+// Grep narrows the blob reads; frontmatter identity excludes incidental mentions and ID prefixes.
+function trackedTaskPaths(dir, id, revision = '') {
+  const pattern = `^id:[[:space:]]*${id.replace(/\./g, '\\.')}([[:space:]]|$)`;
+  const args = ['grep', '--no-color', '-l', '-z', '-E', '-e', pattern];
+  args.push(...(revision ? [revision] : ['--cached']), '--', ...STATUSES.map(status => `tasks/${status}`));
+  let output;
+  try {
+    output = git(dir, args);
+  } catch (err) {
+    if (err.status === 1) return []; // git grep uses 1 for no matches.
+    throw err;
+  }
+  const found = [];
+  for (const value of output.split('\0').filter(Boolean)) {
+    const prefix = revision ? `${revision}:` : '';
+    if (!value.startsWith(prefix)) throw new Error('Unexpected tracked task path output');
+    const rel = value.slice(prefix.length);
+    const parts = rel.split('/');
+    if (parts.length !== 3 || parts[0] !== 'tasks' || !STATUSES.includes(parts[1]) || !parts[2].endsWith('.md')) continue;
+    // git() trims output; blob frontmatter must retain its original leading bytes.
+    const text = execFileSync('git', ['--no-pager', 'show', revision ? `${revision}:${rel}` : `:${rel}`], {
+      cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    if (parseFrontmatter(text)?.id === id) found.push(rel);
+  }
+  return [...new Set(found)].sort();
+}
+
+function taskPaths(dir, id) {
+  if (!TASK_ID.test(id || '')) throw new Error('Usage: board.js task-paths <task id>');
+  if (!gitCommonDir(dir)) throw new Error('Task path resolution requires a Git repository');
+  const matches = readBoard(dir).tasks.filter(task => task.id === id);
+  if (matches.length !== 1) throw new Error(`Expected one live task ${id}; found ${matches.length}. Resolve duplicate or missing records first.`);
+  const task = matches[0];
+  if (task.status !== task.folder) throw new Error(`${id}: status and task folder disagree`);
+  if (!fs.lstatSync(path.join(dir, task.file)).isFile()) throw new Error(`${id}: task file must be a regular file`);
+  let head;
+  try {
+    head = git(dir, ['rev-parse', '--verify', '--quiet', 'HEAD']);
+  } catch (err) {
+    if (err.status !== 1) throw err;
+    head = null; // A newly initialized repository can have an unborn HEAD.
+  }
+  const currentPath = task.file.split(path.sep).join('/');
+  const updateTracked = trackedTaskPaths(dir, id);
+  const trackedAtHead = head ? trackedTaskPaths(dir, id, head) : [];
+  for (const rel of updateTracked) {
+    const absolute = path.join(dir, rel);
+    let stat;
+    try {
+      stat = fs.lstatSync(absolute);
+    } catch (err) {
+      if (err.code === 'ENOENT') continue; // A moved record leaves a tracked deletion.
+      throw err;
+    }
+    if (!stat.isFile() || parseFrontmatter(fs.readFileSync(absolute, 'utf8'))?.id !== id) {
+      throw new Error(`${rel}: tracked predecessor is occupied by a different or invalid task record`);
+    }
+  }
+  const indexedCurrent = git(dir, ['--literal-pathspecs', 'ls-files', '-z', '--', currentPath]);
+  const headCurrent = head ? git(dir, ['--literal-pathspecs', 'ls-tree', '-r', '--name-only', '-z', head, '--', currentPath]) : '';
+  if ((indexedCurrent && !updateTracked.includes(currentPath)) || (headCurrent && !trackedAtHead.includes(currentPath))) {
+    throw new Error(`${currentPath}: tracked content belongs to a different or invalid task ID`);
+  }
+  return {
+    id,
+    currentPath,
+    updateTracked,
+    trackedAtHead,
+    head,
+  };
+}
+
 function setField(text, key, value) {
   const line = `${key}: ${value}`;
   const pattern = new RegExp(`^${key}:.*$`, 'm');
@@ -533,7 +607,7 @@ function finishRole(dir, id, token, outcome) {
   });
 }
 
-module.exports = { readBoard, formatBoard, run, claim, lock, unlock };
+module.exports = { readBoard, formatBoard, run, claim, lock, unlock, taskPaths };
 
 if (require.main === module) {
   const args = process.argv.slice(2);
@@ -542,7 +616,11 @@ if (require.main === module) {
   const [command, arg] = args.filter((a) => !a.startsWith('-'));
   try {
     if ((command === 'claim' || command === 'lock') && !arg) throw new Error(`Usage: board.js ${command} <task id>`);
-    if (command === 'role-claim') claimRole(process.cwd(), arg, args[2], args.slice(3));
+    if (command === 'task-paths') {
+      if (args.length !== 2 || flagAt >= 0) throw new Error('Usage: board.js task-paths <task id>');
+      console.log(JSON.stringify(taskPaths(process.cwd(), arg), null, 2));
+    }
+    else if (command === 'role-claim') claimRole(process.cwd(), arg, args[2], args.slice(3));
     else if (command === 'role-finish') finishRole(process.cwd(), arg, args[2], args[3]);
     else if (command === 'claim') claim(process.cwd(), arg, preferred);
     else if (command === 'lock') lock(process.cwd(), arg);
