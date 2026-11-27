@@ -18,6 +18,8 @@ Without Git, save and reconcile the known task/WBS/notes records using the exist
 3. Respect the user's current commit instructions and local overrides. A manual-commit instruction also prohibits WIP/source commits and squash merges until authorized. Prepare a scoped change summary/staging plan, record the exact unfinished commit/cleanup step and worktree, and hand it back. Don't detach a worktree holding uncommitted work, delete its branch or claim the repository is clean. If a user-requested handoff defers finalization, say so rather than repeatedly trying to commit.
 
 ## Include every tracked task move
+For implementation commits, also follow scope-guardrails.md's pre-commit check: the cached implementation must match the reviewed task change, plus only attributed coordinator bookkeeping. A task-path match does not approve unrelated content or replace scope review. Bookkeeping-only reconciliation remains governed by the ownership/hunk checks above.
+
 4. During the existing main-checkout merge/commit phase, retain the merge lock. Check the index before squashing; unrelated staged content must not enter the task commit. Never unstage/reset/discard someone else's changes. After moving the task to its intended folder, run once from the **main checkout**:
 
    `node .claude/harness/board.js task-paths <id>`

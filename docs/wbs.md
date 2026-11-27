@@ -1,5 +1,5 @@
 ---
-prd_version: 0.8
+prd_version: 0.9
 updated: 2026-11-27
 ---
 
@@ -15,6 +15,7 @@ updated: 2026-11-27
   - 1.6 Confirmed-preference exercise and file checker
 - 2 Coordinator workflow
   - 2.1 Finalization ownership and tracked task-path resolution
+  - 2.2 Task scope guardrails and local change-report checks
 - 8 Security (enabler)
   - Fixture isolation and integrity are acceptance criteria of 1.1–1.6; coordinator cleanup/staging boundaries are covered by 2.1.
 
@@ -28,6 +29,7 @@ updated: 2026-11-27
 | 1.5 | Milestone walkthrough | Partial-flow fixture, immutable-state checks, operator evidence, tests and live runbook | FR-005, NFR-001 | — | S | done |
 | 1.6 | Confirmed preference | Consent/decline/reuse fixture, scoped local edit assertions, exclusive capture, tests and live runbook | FR-006, NFR-001 | — | S | done |
 | 2.1 | Coordinator finalization | Exact task-path resolver, cross-run shared bookkeeping reconciliation, closeout/recovery instructions and Git fixture tests | FR-007 | — | S | done |
+| 2.2 | Task scope guardrails | Scoped delegation/deviation procedure, read-only Git change-report checker and fixture tests | FR-008 | — | S | done |
 
 ## Coverage Check
-All approved requirements map to 1.1–1.6 or 2.1. Further work will be planned separately.
+All approved requirements map to 1.1–1.6, 2.1 or 2.2. Further work will be planned separately.

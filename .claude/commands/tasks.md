@@ -20,6 +20,7 @@ For each work package in scope:
 1. Split it into tasks. Each task is one focused change that can be finished and verified in one session; most packages need 1–3.
 2. Create each task in `tasks/todo/` from `.claude/harness/templates/task.md`, named per WORKFLOW.md.
    - Acceptance criteria: derive from the linked PRD requirements, made specific to this task and checkable.
+   - Scope: fill explicit In/Out boundaries consistent with those criteria and the linked deliverable; don't leave template placeholders. Follow scope-guardrails.md when this task is delegated, rather than treating broad requirement links as permission for unrelated improvements.
    - `prd_version`: the PRD's current `version`.
    - `depends_on`: include tasks from packages this package depends on.
    - `approval: required` for anything risky (see WORKFLOW.md rule 8).

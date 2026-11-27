@@ -20,8 +20,8 @@ worktree:            # session worktree working on it, set by /next when claimed
 Why this task exists and what the engineer needs to know: relevant PRD section, existing files to look at.
 
 ## Scope
-- In:
-- Out:
+- In: <the behavior/deliverable this task implements>
+- Out: <explicit exclusions; use "none beyond the linked deliverable" only when accurate>
 
 ## Acceptance Criteria
 - [ ]
@@ -31,6 +31,10 @@ Decisions made, gotchas.
 
 **Changed files** (engineer): one line each — `path` — what changed.
 **Verify with** (engineer): the exact test/build/lint commands run.
+
+<!-- Main session records Scope base (full main SHA) before editing in Git projects.
+Every changed path needs a task-related reason, including tests/docs and both paths of a rename.
+Follow scope-guardrails.md for delegation, deviations and handoff/commit comparisons. -->
 
 <!-- Added only when needed:
 ### Decision needed: <short title> — under Notes; use WORKFLOW.md's Decision Inbox fields for a missing user decision. No empty decision blocks on ordinary tasks.

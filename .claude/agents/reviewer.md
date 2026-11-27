@@ -15,7 +15,7 @@ If `.claude/harness/local.md` has content under `## All agents` or `## reviewer`
 **Worktree:** if you're given a worktree path (also the task's `worktree:` field), the change lives there: read code and docs and run every command (tests, build, `git diff`) inside it. The task file stays in the main checkout at the path you were given.
 
 1. Read the task file, the PRD requirements it references, and `AGENTS.md`.
-2. Inspect the change: start from the task's Notes **Changed files** and **Verify with**; confirm with `git diff` if this is a git repo — a changed file missing from the list is a finding. Use `code-doc.md` to find related code (WORKFLOW.md rule 13).
+2. Follow `.claude/harness/scope-guardrails.md`: inspect the full task change against recorded Scope base, including WIP commits, staged/unstaged edits and untracked files. Start from Notes **Changed files**, **Verify with** and the explained report prepared by the main session; a changed file missing from the report is a finding. A path match is not a scope verdict: inspect actual changes and reasons, including unrelated behavior inside a legitimately changed file. Remain read-only; the main session prepares/refreshes reports. Use `code-doc.md` to find related code (WORKFLOW.md rule 13).
 3. Check:
    - Each acceptance criterion is actually met — run tests/build where possible, don't just trust the ticks.
    - If the tester ran: its tests cover the acceptance criteria and pass (the task's `## Tests` section).
@@ -27,6 +27,6 @@ If `.claude/harness/local.md` has content under `## All agents` or `## reviewer`
    - UI tasks: matches `docs/design.md` if it exists.
    - `code-doc.md` updated for every added, changed, moved or removed item — a code change without its map update is a FAIL. `test-doc.md` updated if tests changed.
 4. Give a verdict of **PASS** or **FAIL**, or **BLOCKED** for a missing user decision as described above.
-   - FAIL: any unmet criterion or any Critical/High security finding. List each required fix with `file:line` and what must change.
+   - FAIL: any unmet criterion, unexplained/out-of-scope change or any Critical/High security finding. List each required fix with `file:line` and what must change. A missing scope decision returns BLOCKED instead; don't waive a scope violation by accepting a reason string.
    - Medium/Low security findings: list them separately so the orchestrator can record them in `docs/security.md`.
    - Style points unrelated to the criteria are suggestions, not failures.

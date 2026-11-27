@@ -12,6 +12,8 @@ If `.claude/harness/local.md` has content under `## All agents` or `## tester`, 
 
 For a bug task (`type: bug`), your first test reproduces the bug: it must fail on the old behavior and pass now.
 
+Follow `.claude/harness/scope-guardrails.md` and the validated task brief. Test only this task's criteria and relevant regressions; don't expand product scope or change application code. Return every test/doc path you changed with its task-related reason so the main session can refresh the scope report. Necessary scope changes return BLOCKED for a decision; unrelated improvements stay suggestions.
+
 1. Read the task file, the PRD requirements it references, `AGENTS.md`, and `test-doc.md` if it exists. Start from the task's Notes (**Changed files**, **Verify with**) and read the code the engineer changed, confirming the list with `git diff` if this is a git repo. Use `code-doc.md` to find related code such as callers (WORKFLOW.md rule 13) instead of searching.
 2. Design test cases from the acceptance criteria. For each criterion: the happy path, plus the edge and failure cases that matter — invalid input, empty and limit values, unauthorized access, error handling. Prioritize risk over count.
 3. Find the project's test setup (test framework in the manifest, existing test folders, test scripts).

@@ -42,6 +42,14 @@ The two preparers repeat the small installer invocation; snapshot/file-writing h
 | Closeout procedure | .claude/harness/finalization.md | Main-session reconciliation of attributable shared task/WBS/notes leftovers at entry and completion/parking/handoff across runs. Includes current-task or separate bookkeeping commits, shared-file hunk isolation, manual-commit overrides, tracked moves, recoverable cleanup and separately authorized publication. Referenced by next/role runs/auto; specialists retain their write boundaries. This is an agent procedure, not an automatic Git mutation engine. |
 | Git fixture tests | scripts/task-finalization.test.js | Use isolated local repositories to verify tracked deletion/current addition staging, exact-ID filtering, read-only planning, cross-run bookkeeping-only commits and shared-document hunk isolation, plus command installation. Never publish or mutate this repository's index; do not establish live agent adherence. |
 
+## Task scope guardrails
+| Item | Location | Purpose and connections |
+|---|---|---|
+| `checkScope` | .claude/harness/scope-check.js | Read-only full-SHA baseline/report comparison from the worktree root. Unions base-to-worktree and base-to-index paths plus non-ignored untracked files; returns changed/unreported/unchanged lists and pathsMatch, always requiring content review. Rejects invalid reports, non-ancestor bases and unmerged entries; uses NUL-separated Git output and disables optional Git index locks. Called by main/CLI and fixtures, never stages or executes project code. |
+| `main` | .claude/harness/scope-check.js | CLI takes task ID, base SHA and an external JSON array of path/reason entries. Rejects reports inside the worktree, prints path-result JSON with exit 0/1, and reports invalid input/Git failures visibly. |
+| Scope procedure | .claude/harness/scope-guardrails.md | Shared validated delegation brief, deviation rules and explained-path/content checks for next, role runs and specialists. Records Scope base in existing Notes, preserves it through fixes/WIP and updates only after verified main sync. Coordinator handles reports/shared bookkeeping; reviewer remains read-only. No-Git and concurrent/ignored/nested-content limits are explicit. |
+| Scope fixtures | scripts/scope-guardrails.test.js | Local Git/temp projects verify full task diffs, index-only edits, renames/untracked/deletions, invalid/stale/omitted reports, non-ancestor bases, linked worktrees/main sync, CLI failures, read-only preservation and supported-host installation. No live model behavior is claimed. |
+
 ## Libraries Used
 - Node built-ins `fs`, `path`, `os`, `crypto`, `child_process`, `assert/strict` — fixture generation and assertions.
 - Node built-in `node:test` — scenario checker regression cases.
