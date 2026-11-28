@@ -50,6 +50,12 @@ The two preparers repeat the small installer invocation; snapshot/file-writing h
 | Scope procedure | .claude/harness/scope-guardrails.md | Shared validated delegation brief, deviation rules and explained-path/content checks for next, role runs and specialists. Records Scope base in existing Notes, preserves it through fixes/WIP and updates only after verified main sync. Coordinator handles reports/shared bookkeeping; reviewer remains read-only. No-Git and concurrent/ignored/nested-content limits are explicit. |
 | Scope fixtures | scripts/scope-guardrails.test.js | Local Git/temp projects verify full task diffs, index-only edits, renames/untracked/deletions, invalid/stale/omitted reports, non-ancestor bases, linked worktrees/main sync, CLI failures, read-only preservation and supported-host installation. No live model behavior is claimed. |
 
+## Reviewer permission audit
+| Item | Location | Purpose and connections |
+|---|---|---|
+| Reviewer permission guidance | .claude/harness/reviewer-permissions.md | Documents retained Bash access and instruction-based reviewer restrictions across hosts, command side effects, existing main/tester evidence routing, official control limits and an opt-in disposable-project live runbook. Referenced by reviewer, WORKFLOW and README; installs through the existing harness copy without settings/hooks or adapter changes. |
+| Permission regression fixtures | scripts/reviewer-permissions.test.js | Validate the retained Claude tools, generated host instructions and byte-preservation of pre-existing permission configs during init --force. A temporary Node subprocess demonstrates write capability, not live host enforcement. No root configuration/index changes or model calls. |
+
 ## Libraries Used
 - Node built-ins `fs`, `path`, `os`, `crypto`, `child_process`, `assert/strict` — fixture generation and assertions.
 - Node built-in `node:test` — scenario checker regression cases.

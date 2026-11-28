@@ -1,13 +1,13 @@
 ---
 title: Harness scenario checks
-version: 0.9
+version: 0.10
 status: approved
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 # PRD: Harness scenario checks
 
-This scoped record covers the requested repeatable scenarios, coordinator finalization and task scope guardrails; it is not a retrospective specification of the whole package.
+This scoped record covers the requested repeatable scenarios, coordinator finalization, task scope guardrails and reviewer permission audit; it is not a retrospective specification of the whole package.
 
 ## Goals and scope
 Make requirement changes, decision parking, interrupted question sessions, project briefings, milestone walkthroughs and confirmed preferences repeatable to exercise, with local file assertions and a separate human assessment of conversational behavior. Automated host interaction and Git worktree parking are outside these increments.
@@ -26,6 +26,8 @@ The coordinator increment makes the main session responsible for finishing task 
 | FR-007 | The main session owns authorized task finalization, including moved board documents, residual bookkeeping and cleanup. | Must | A read-only resolver identifies a unique current task and its matching tracked index/HEAD paths by exact frontmatter ID. At entry and completion/parking/handoff, the coordinator reconciles accumulated workflow-owned task, WBS and documentation changes across runs, including blocked/new tasks and notes outside docs/. Include related records in the task commit or a separate attributed bookkeeping commit when implementation is already committed or work is parked. Inspect staged/unstaged/untracked changes, preserve other sessions' changes and unknown ownership, isolate shared-file hunks, respect manual-commit overrides and never commit unfinished implementation as bookkeeping. Recover without duplicate commits and report unresolved records explicitly. Publication requires explicit destination/scope and does not imply an npm release. | approved |
 
 | FR-008 | Agents stay within an explicit task brief, with deviation handling and change-report checks at handoff and commit. | Must | The main session validates linked scope and sends objective, exclusions, criteria and role permissions before delegation. Agents report necessary deviations rather than expanding scope and leave unrelated improvements as suggestions. A read-only local Git checker compares baseline-to-worktree, index and untracked paths against explained change reports, rejecting omissions, stale entries and invalid inputs without modifying files/index. Existing roles review reasons and actual diffs, including behavior within allowed files; unexplained/out-of-scope changes block completion. Resume/fix/main-sync paths preserve a valid baseline, no-Git limits are explicit, and no new monitoring agent, model call or dependency is required. | approved |
+
+| FR-009 | Reviewer permission claims accurately distinguish instructions from technical restrictions. | Must | Retain shell access as explicitly chosen by the user. Correct the claim that a Claude tool list with Bash enforces read-only behavior; document shell/test side effects, parent permission limits and supported controls without weakening settings or adding hooks. Keep reviewer writes/commits/publication prohibited by instructions, reuse main/tester evidence for commands needing side effects, and surface missing evidence without a false PASS. Verify installed Claude/Codex/Cursor output and demonstrate subprocess write capability only in temporary fixtures. Separate configuration/docs evidence from unrun live host enforcement; defer skill migration and Codex adapter changes. | approved |
 
 ## Non-Functional Requirements
 | ID | Category | Requirement | How it's measured | Status |
@@ -47,3 +49,4 @@ Synthetic fixture data only. No credentials, real accounts, deployments or appli
 | 2026-11-26 | 0.7 | Add the user-requested coordinator finalization and moved-task document handling; retain explicit publication authorization. | FR-007 |
 | 2026-11-27 | 0.8 | Expand coordinator ownership to accumulated shared task/WBS/notes bookkeeping across runs, with scoped recovery commits and preservation of other sessions' changes. | FR-007 |
 | 2026-11-27 | 0.9 | Add user-approved task scope checkpoints, deviation handling and local change-report checks using existing roles. | FR-008 |
+| 2026-11-28 | 0.10 | Audit reviewer permission claims; user explicitly retains shell access and instruction-based read-only restrictions. | FR-009 |
