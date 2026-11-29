@@ -1,5 +1,6 @@
 ---
 description: Build or update the WBS from the PRD, or import an existing one
+disable-model-invocation: true
 argument-hint: [import <file> | blank to build/update]
 ---
 

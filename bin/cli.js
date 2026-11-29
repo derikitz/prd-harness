@@ -127,14 +127,19 @@ async function init(target, force, agents, updateSkills) {
   let codex = { models: {}, asked: false };
   if (agents.length) {
     if (agents.includes('codex')) codex = await askCodexModels(savedCodexModels(path.join(target, LOCAL_FILE)));
-    for (const { rel, content, generated } of adapterFiles(agents, codex.models, fetched ? skillsRoot : undefined)) {
+    for (const { rel, content, generated, policyFor } of adapterFiles(agents, codex.models, fetched ? skillsRoot : undefined)) {
       const dest = path.join(target, rel);
+      // A skipped user-owned skill must not acquire the kit's invocation policy.
+      if (policyFor && fs.existsSync(path.join(target, policyFor)) && !isKitFile(fs.readFileSync(path.join(target, policyFor), 'utf8'), false)) {
+        log('skip', `${rel} (skill not written by prd-harness)`);
+        continue;
+      }
       if (fs.existsSync(dest) && !force) {
         log('skip', `${rel} (exists; use --force to overwrite)`);
         continue;
       }
       // --force replaces the kit's own files, never a same-named file the project wrote itself
-      if (fs.existsSync(dest) && generated && !isKitFile(fs.readFileSync(dest, 'utf8'))) {
+      if (fs.existsSync(dest) && generated && !isKitFile(fs.readFileSync(dest, 'utf8'), !rel.startsWith('.agents/skills/'))) {
         log('skip', `${rel} (not written by prd-harness; delete it to let init replace it)`);
         continue;
       }

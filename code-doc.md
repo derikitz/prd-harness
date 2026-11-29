@@ -56,6 +56,15 @@ The two preparers repeat the small installer invocation; snapshot/file-writing h
 | Reviewer permission guidance | .claude/harness/reviewer-permissions.md | Documents retained Bash access and instruction-based reviewer restrictions across hosts, command side effects, existing main/tester evidence routing, official control limits and an opt-in disposable-project live runbook. Referenced by reviewer, WORKFLOW and README; installs through the existing harness copy without settings/hooks or adapter changes. |
 | Permission regression fixtures | scripts/reviewer-permissions.test.js | Validate the retained Claude tools, generated host instructions and byte-preservation of pre-existing permission configs during init --force. A temporary Node subprocess demonstrates write capability, not live host enforcement. No root configuration/index changes or model calls. |
 
+## Skill invocation and loading
+| Item | Location | Purpose and connections |
+|---|---|---|
+| `skillFiles` | bin/adapters.js | Existing command-to-skill generator now emits a Codex-native agents/openai.yaml beside each explicit-only workflow when Codex is selected. Carries policyFor linking metadata to its owning SKILL.md; preserves existing argument conversion, host selection and Claude field. No policy is emitted for status/demo or Cursor-only installs. |
+| `init` policy ownership guard | bin/cli.js | Before installing generated invocation metadata, skip it if policyFor points to an unmarked skill. Generated shared skill/policy files require the explicit kit marker for force replacement, preserving custom harness references and unmarked legacy files. Agent-file legacy recognition remains unchanged. Does not alter agent capabilities/configs. |
+| `isKitFile` | bin/adapters.js | Existing ownership classifier accepts optional allowLegacy (default true) for prior agent compatibility. Shared generated skill/policy installation passes false to require the marker rather than treating arbitrary harness links as ownership. |
+| Invocation/loading guide | .claude/harness/skill-loading.md | Defines explicit mutating workflows, discoverable read-only commands, on-demand references/domain preloads, custom metadata limits and opt-in live checks. Linked by WORKFLOW/README; retains command layout and names. |
+| Invocation fixtures | scripts/skill-invocation.test.js | Verify command classification, host generation/install policy, retained preloads, upgrade/no-force behavior and preservation of custom skills/metadata/configs. File checks do not establish live host enforcement. |
+
 ## Libraries Used
 - Node built-ins `fs`, `path`, `os`, `crypto`, `child_process`, `assert/strict` — fixture generation and assertions.
 - Node built-in `node:test` — scenario checker regression cases.

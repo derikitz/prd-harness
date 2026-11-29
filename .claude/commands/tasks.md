@@ -1,5 +1,6 @@
 ---
 description: Turn WBS work packages into task files
+disable-model-invocation: true
 argument-hint: [WBS code, or blank for every package without tasks]
 ---
 

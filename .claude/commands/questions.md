@@ -1,5 +1,6 @@
 ---
 description: Work through PRD open questions and decision-blocked tasks one question at a time, saving each answer
+disable-model-invocation: true
 ---
 
 Follow `.claude/harness/WORKFLOW.md` and the All agents and Commands sections of `.claude/harness/local.md` if present. The main session leads the conversation with the user.

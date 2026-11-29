@@ -51,7 +51,7 @@ function listMarkdown(dir) {
 
 function skillFiles(agents) {
   const used = new Set();
-  const files = listMarkdown('.claude/commands').filter(({ name }) => !COMMAND_TOOLS[name] || COMMAND_TOOLS[name].some((tool) => agents.includes(tool))).map(({ name, fields, body }) => {
+  const files = listMarkdown('.claude/commands').filter(({ name }) => !COMMAND_TOOLS[name] || COMMAND_TOOLS[name].some((tool) => agents.includes(tool))).flatMap(({ name, fields, body }) => {
     let text = body;
     for (const [from, to] of REWRITES) {
       if (!text.includes(from)) continue;
@@ -63,7 +63,17 @@ function skillFiles(agents) {
     const note = hasArguments ? `${ARGUMENTS_NOTE}${fields['argument-hint'] ? ` Expected: ${fields['argument-hint']}` : ''}\n\n` : '';
     const frontmatter = [`name: ${name}`, `description: ${JSON.stringify(fields.description)}`];
     if (fields['disable-model-invocation'] === 'true') frontmatter.push('disable-model-invocation: true');
-    return { rel: `.agents/skills/${name}/SKILL.md`, content: `---\n${frontmatter.join('\n')}\n---\n\n<!-- ${MARKER} -->\n\n${note}${text}\n`, generated: true };
+    const rel = `.agents/skills/${name}/SKILL.md`;
+    const skill = { rel, content: `---\n${frontmatter.join('\n')}\n---\n\n<!-- ${MARKER} -->\n\n${note}${text}\n`, generated: true };
+    if (agents.includes('codex') && fields['disable-model-invocation'] === 'true') {
+      return [skill, {
+        rel: `.agents/skills/${name}/agents/openai.yaml`,
+        content: `# ${MARKER}\npolicy:\n  allow_implicit_invocation: false\n`,
+        generated: true,
+        policyFor: rel,
+      }];
+    }
+    return [skill];
   });
   const unused = REWRITES.filter(([from]) => !used.has(from));
   if (unused.length) throw new Error(`Adapter rewrite not found in .claude/commands (source text changed?): ${unused.map(([from]) => from).join('; ')}`);
@@ -111,9 +121,9 @@ function agentNames() {
   return listMarkdown('.claude/agents').map((a) => a.name);
 }
 
-// True if an existing file was written by the kit: it has the marker, or (files from before the marker existed) it points at .claude/harness/.
-function isKitFile(content) {
-  return content.includes(MARKER) || content.includes('.claude/harness/');
+// Legacy agent files may identify the kit by a harness reference. Shared skills/policies require the marker.
+function isKitFile(content, allowLegacy = true) {
+  return content.includes(MARKER) || (allowLegacy && content.includes('.claude/harness/'));
 }
 
 module.exports = { SUPPORTED, parseAgents, adapterFiles, agentNames, isKitFile };

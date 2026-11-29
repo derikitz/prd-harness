@@ -1,8 +1,8 @@
 ---
 title: Harness scenario checks
-version: 0.10
+version: 0.11
 status: approved
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # PRD: Harness scenario checks
@@ -29,6 +29,8 @@ The coordinator increment makes the main session responsible for finishing task 
 
 | FR-009 | Reviewer permission claims accurately distinguish instructions from technical restrictions. | Must | Retain shell access as explicitly chosen by the user. Correct the claim that a Claude tool list with Bash enforces read-only behavior; document shell/test side effects, parent permission limits and supported controls without weakening settings or adding hooks. Keep reviewer writes/commits/publication prohibited by instructions, reuse main/tester evidence for commands needing side effects, and surface missing evidence without a false PASS. Verify installed Claude/Codex/Cursor output and demonstrate subprocess write capability only in temporary fixtures. Separate configuration/docs evidence from unrun live host enforcement; defer skill migration and Codex adapter changes. | approved |
 
+| FR-010 | Workflow invocation and skill loading preserve explicit user control without unnecessary migration or preloading. | Must | All mutating/delegating commands require explicit invocation in Claude; read-only status/demo remain discoverable. Codex skill metadata uses native allow_implicit_invocation false for the same workflows. Preserve command names, arguments, approval/manual-commit rules, on-demand references and OWASP specialist preloads; do not preload action workflows. Install/update tests verify metadata for supported hosts, user-owned same-name skills/policies remain untouched, and live invocation is not inferred from file checks. Keep command layout and agent capability settings unchanged; document Cursor enforcement limits. | approved |
+
 ## Non-Functional Requirements
 | ID | Category | Requirement | How it's measured | Status |
 |---|---|---|---|---|
@@ -50,3 +52,4 @@ Synthetic fixture data only. No credentials, real accounts, deployments or appli
 | 2026-11-27 | 0.8 | Expand coordinator ownership to accumulated shared task/WBS/notes bookkeeping across runs, with scoped recovery commits and preservation of other sessions' changes. | FR-007 |
 | 2026-11-27 | 0.9 | Add user-approved task scope checkpoints, deviation handling and local change-report checks using existing roles. | FR-008 |
 | 2026-11-28 | 0.10 | Audit reviewer permission claims; user explicitly retains shell access and instruction-based read-only restrictions. | FR-009 |
+| 2026-11-29 | 0.11 | Stage 2: require explicit invocation for mutating/delegating workflows, generate Codex-native skill policy and document loading/host limits. | FR-010 |

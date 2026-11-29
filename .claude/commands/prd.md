@@ -1,5 +1,6 @@
 ---
 description: Create the PRD by interviewing the user, import an existing one, or apply a change to it
+disable-model-invocation: true
 argument-hint: [import <file> | change to make | blank to create/review]
 ---
 

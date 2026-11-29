@@ -1,5 +1,6 @@
 ---
 description: Optional, for UI projects — create or update the design system and screen specs in docs/design.md
+disable-model-invocation: true
 argument-hint: [screen or area to design, or blank for the design system]
 ---
 

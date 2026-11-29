@@ -1,5 +1,6 @@
 ---
 description: Log a bug as a task linked to the requirement it breaks, ready for /next
+disable-model-invocation: true
 argument-hint: <what's wrong>
 ---
 

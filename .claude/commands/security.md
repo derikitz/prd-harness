@@ -1,5 +1,6 @@
 ---
 description: Run a full security audit of the project with the security agent
+disable-model-invocation: true
 argument-hint: [--deep] [area to focus on, or blank for the whole project]
 ---
 

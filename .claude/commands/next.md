@@ -1,5 +1,6 @@
 ---
 description: Pick the next ready task, run the checks its risk level needs, and commit it
+disable-model-invocation: true
 argument-hint: [task ID, or blank to pick automatically]
 ---
 

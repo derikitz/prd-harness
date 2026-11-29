@@ -1,5 +1,6 @@
 ---
 description: Create code-doc.md by mapping the codebase, or refresh it where it has drifted from the code
+disable-model-invocation: true
 argument-hint: [area to map or refresh, or blank for the whole project]
 ---
 

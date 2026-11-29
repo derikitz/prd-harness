@@ -1,6 +1,6 @@
 ---
-prd_version: 0.10
-updated: 2026-11-28
+prd_version: 0.11
+updated: 2026-11-29
 ---
 
 # WBS: Harness scenario checks
@@ -16,6 +16,7 @@ updated: 2026-11-28
 - 2 Coordinator workflow
   - 2.1 Finalization ownership and tracked task-path resolution
   - 2.2 Task scope guardrails and local change-report checks
+  - 2.3 Explicit workflow invocation and skill loading compatibility
 - 8 Security (enabler)
   - 8.1 Reviewer permission audit and accurate enforcement claims
   - Fixture isolation and integrity are acceptance criteria of 1.1–1.6; coordinator cleanup/staging boundaries are covered by 2.1.
@@ -31,7 +32,8 @@ updated: 2026-11-28
 | 1.6 | Confirmed preference | Consent/decline/reuse fixture, scoped local edit assertions, exclusive capture, tests and live runbook | FR-006, NFR-001 | — | S | done |
 | 2.1 | Coordinator finalization | Exact task-path resolver, cross-run shared bookkeeping reconciliation, closeout/recovery instructions and Git fixture tests | FR-007 | — | S | done |
 | 2.2 | Task scope guardrails | Scoped delegation/deviation procedure, read-only Git change-report checker and fixture tests | FR-008 | — | S | done |
+| 2.3 | Skill invocation and loading | Explicit Claude/Codex workflow policy, safe generated metadata and installation tests | FR-010 | — | S | done |
 | 8.1 | Reviewer permission audit | Accurate host permission guidance, shell side-effect restrictions, configuration fixtures and live runbook | FR-009 | — | S | done |
 
 ## Coverage Check
-All approved requirements map to 1.1–1.6, 2.1, 2.2 or 8.1. Further work will be planned separately.
+All approved requirements map to 1.1–1.6, 2.1–2.3 or 8.1. Further work will be planned separately.
