@@ -97,11 +97,14 @@ function cursorAgent({ name, fields, body }) {
 }
 
 function codexAgent({ name, fields, body }, models) {
+  const skills = (fields.skills || '').split(',').map(skill => skill.trim()).filter(Boolean);
+  if (skills.some(skill => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(skill))) throw new Error(`${name}: unsupported domain skill name`);
+  const domainSkills = skills.length ? `Codex domain skills: Claude's skills field is not a Codex preload. Before this role's check, read ${skills.map(skill => `.agents/skills/${skill}/SKILL.md`).join(', ')} if not already loaded. Use the main checkout's installed copy if the task worktree predates the kit update. Reuse existing skill context; loading this guidance alone does not authorize extra agents or a separate audit.\n\n` : '';
   if (body.includes("'''")) throw new Error(`.claude/agents/${name}.md contains ''' which can't be written to a Codex TOML file.`);
   return {
     rel: `.codex/agents/${name}.toml`,
     content: `# ${MARKER}\nname = ${JSON.stringify(name)}\ndescription = ${JSON.stringify(fields.description)}\n${models[name] ? `model = ${JSON.stringify(models[name])}
-` : ''}developer_instructions = '''\n${body}\n'''\n`,
+` : ''}developer_instructions = '''\n${domainSkills}${body}\n'''\n`,
     generated: true,
   };
 }
@@ -121,7 +124,7 @@ function agentNames() {
   return listMarkdown('.claude/agents').map((a) => a.name);
 }
 
-// Legacy agent files may identify the kit by a harness reference. Shared skills/policies require the marker.
+// Legacy reference recognition remains available to callers; installation requires the explicit marker.
 function isKitFile(content, allowLegacy = true) {
   return content.includes(MARKER) || (allowLegacy && content.includes('.claude/harness/'));
 }

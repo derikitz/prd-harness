@@ -88,6 +88,8 @@ Several terminals can run `/next` at once (git repos). The board stays in the ma
 For the board state (counts, ready tasks, gaps) run `node .claude/harness/board.js` (add `--json` for machine-readable output) instead of reading task files. Details in `.claude/harness/parallel.md`.
 
 ## In Claude Code
+For generated Codex roles, `.claude/harness/codex-agents.md` records schema, inherited settings, domain loading and customization limits. This is on-demand host guidance, not another workflow or check agent.
+
 The main session acts as project manager: it owns the PRD, WBS and task board, and delegates to subagents:
 
 | Subagent | Model | Runs on | Role |

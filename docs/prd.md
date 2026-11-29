@@ -1,6 +1,6 @@
 ---
 title: Harness scenario checks
-version: 0.11
+version: 0.12
 status: approved
 updated: 2026-11-29
 ---
@@ -31,6 +31,8 @@ The coordinator increment makes the main session responsible for finishing task 
 
 | FR-010 | Workflow invocation and skill loading preserve explicit user control without unnecessary migration or preloading. | Must | All mutating/delegating commands require explicit invocation in Claude; read-only status/demo remain discoverable. Codex skill metadata uses native allow_implicit_invocation false for the same workflows. Preserve command names, arguments, approval/manual-commit rules, on-demand references and OWASP specialist preloads; do not preload action workflows. Install/update tests verify metadata for supported hosts, user-owned same-name skills/policies remain untouched, and live invocation is not inferred from file checks. Keep command layout and agent capability settings unchanged; document Cursor enforcement limits. | approved |
 
+| FR-011 | Codex agent generation matches documented schema and distinguishes inherited settings from skill preloads and role instructions. | Must | Validate all four generated roles, optional exact models, TOML syntax, installed domain skill references and native workflow policy preservation. Make declared domain-skill loading explicit without pretending Claude preloads/tool restrictions transfer to Codex. Preserve parent settings, model/effort defaults, shell access and user-owned agent files, including ordinary harness references; conservatively skip unmarked legacy agents. Document supported capability reductions without enabling flags or inventing per-agent sandbox overrides. Separate local parsing/config evidence from unrun live agent behavior; no new model/network calls or dependencies. | approved |
+
 ## Non-Functional Requirements
 | ID | Category | Requirement | How it's measured | Status |
 |---|---|---|---|---|
@@ -53,3 +55,4 @@ Synthetic fixture data only. No credentials, real accounts, deployments or appli
 | 2026-11-27 | 0.9 | Add user-approved task scope checkpoints, deviation handling and local change-report checks using existing roles. | FR-008 |
 | 2026-11-28 | 0.10 | Audit reviewer permission claims; user explicitly retains shell access and instruction-based read-only restrictions. | FR-009 |
 | 2026-11-29 | 0.11 | Stage 2: require explicit invocation for mutating/delegating workflows, generate Codex-native skill policy and document loading/host limits. | FR-010 |
+| 2026-11-29 | 0.12 | Stage 3: validate Codex agent schema/inheritance, explicit domain-skill loading and safe custom-agent preservation. | FR-011 |

@@ -72,17 +72,17 @@ function saveCodexModels(localPath, models) {
   fs.writeFileSync(localPath, rest + '\n\n' + CODEX_MODELS_HEADING + '\n' + lines.join('\n') + '\n');
 }
 
-// Asks which Codex model each subagent should use. Enter keeps the saved model (or the session model if none), "-" clears it.
+// Enter keeps a saved model; omission leaves resolution to Codex's spawn/parent defaults. "-" clears it.
 async function askCodexModels(saved) {
   if (!process.stdin.isTTY) {
-    log('note', 'not a terminal: Codex subagents use the models saved in ' + LOCAL_FILE + ', else the session model');
+    log('note', 'not a terminal: Codex subagents use the models saved in ' + LOCAL_FILE + ', else Codex spawn/parent defaults');
     return { models: saved, asked: false };
   }
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
   const models = {};
   try {
     console.log('\nCodex model per subagent: type the exact model ID (e.g. ' + CODEX_MODEL_SAMPLES + ').');
-    console.log('Enter = keep the shown value or use the session model, "-" = clear.');
+    console.log('Enter = keep the shown value or inherit Codex defaults, "-" = clear.');
     for (const name of agentNames()) {
       const shown = saved[name] ? ' [' + saved[name] + ']' : '';
       const answer = (await rl.question('  ' + name + shown + ': ')).trim();
@@ -139,8 +139,8 @@ async function init(target, force, agents, updateSkills) {
         continue;
       }
       // --force replaces the kit's own files, never a same-named file the project wrote itself
-      if (fs.existsSync(dest) && generated && !isKitFile(fs.readFileSync(dest, 'utf8'), !rel.startsWith('.agents/skills/'))) {
-        log('skip', `${rel} (not written by prd-harness; delete it to let init replace it)`);
+      if (fs.existsSync(dest) && generated && !isKitFile(fs.readFileSync(dest, 'utf8'), false)) {
+        log('skip', `${rel} (not written by prd-harness; review it before replacing)`);
         continue;
       }
       fs.mkdirSync(path.dirname(dest), { recursive: true });

@@ -6,6 +6,7 @@ This map covers scenario tooling. Existing package code is mapped only where the
 - JavaScript, CommonJS; Node >=18 from package.json. Local verification uses Node 26.4.0.
 - No runtime framework or third-party dependency for scenario tooling.
 - Existing Git integration: task-path resolution is verified with Git 2.49.0.windows.1; no new package is required.
+- Optional test syntax parser: Python 3.13.3 standard-library tomllib locally. Codex CLI 0.171.0-alpha.13.2 observed via --version only; no live agent compatibility claim.
 
 ## Scenario checks
 | Item | Location | Purpose and connections |
@@ -60,10 +61,18 @@ The two preparers repeat the small installer invocation; snapshot/file-writing h
 | Item | Location | Purpose and connections |
 |---|---|---|
 | `skillFiles` | bin/adapters.js | Existing command-to-skill generator now emits a Codex-native agents/openai.yaml beside each explicit-only workflow when Codex is selected. Carries policyFor linking metadata to its owning SKILL.md; preserves existing argument conversion, host selection and Claude field. No policy is emitted for status/demo or Cursor-only installs. |
-| `init` policy ownership guard | bin/cli.js | Before installing generated invocation metadata, skip it if policyFor points to an unmarked skill. Generated shared skill/policy files require the explicit kit marker for force replacement, preserving custom harness references and unmarked legacy files. Agent-file legacy recognition remains unchanged. Does not alter agent capabilities/configs. |
-| `isKitFile` | bin/adapters.js | Existing ownership classifier accepts optional allowLegacy (default true) for prior agent compatibility. Shared generated skill/policy installation passes false to require the marker rather than treating arbitrary harness links as ownership. |
+| `init` policy ownership guard | bin/cli.js | Before installing generated invocation metadata, skip it if policyFor points to an unmarked skill. All generated skill/policy/agent files require the explicit kit marker for force replacement, preserving custom harness references and unmarked legacy files. Does not alter agent capabilities/configs. |
+| `isKitFile` | bin/adapters.js | Existing ownership classifier retains optional allowLegacy (default true) for callers; installation passes false for all generated files so arbitrary harness links never establish ownership. |
 | Invocation/loading guide | .claude/harness/skill-loading.md | Defines explicit mutating workflows, discoverable read-only commands, on-demand references/domain preloads, custom metadata limits and opt-in live checks. Linked by WORKFLOW/README; retains command layout and names. |
 | Invocation fixtures | scripts/skill-invocation.test.js | Verify command classification, host generation/install policy, retained preloads, upgrade/no-force behavior and preservation of custom skills/metadata/configs. File checks do not establish live host enforcement. |
+
+## Codex agent compatibility
+| Item | Location | Purpose and connections |
+|---|---|---|
+| `codexAgent` | bin/adapters.js | Emits documented required TOML fields and optional saved model. Converts declared scalar domain-skill names into instruction-directed .agents/skills references for security/reviewer, validates names, and reuses loaded guidance. Does not emit Claude tool/preload fields, feature grants or inherited-session overrides. Cursor output remains separate. |
+| Generated agent ownership | bin/cli.js | Uses strict marker recognition for force replacement of Codex/Cursor agents as well as skills. Unmarked custom/legacy files with harness links are preserved and reported for manual review; marked files still upgrade. |
+| Codex guide | .claude/harness/codex-agents.md | Documents inherited permissions/skills/effort, supported opt-in capability reductions, model/custom-file behavior and live evidence limits. Linked from README/WORKFLOW. No native capability settings are installed. |
+| Agent fixtures | scripts/codex-agents.test.js | Verify role schema, escaped/omitted models, declared installed domain references, retained invocation policy, parent/local byte preservation, marked updates/custom skips and optional standard-library TOML parsing. No live agents/models used. |
 
 ## Libraries Used
 - Node built-ins `fs`, `path`, `os`, `crypto`, `child_process`, `assert/strict` — fixture generation and assertions.
