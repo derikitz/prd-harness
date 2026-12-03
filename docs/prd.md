@@ -1,6 +1,6 @@
 ---
 title: Harness scenario checks
-version: 0.14
+version: 0.15
 status: approved
 updated: 2026-12-03
 ---
@@ -37,6 +37,8 @@ The coordinator increment makes the main session responsible for finishing task 
 
 | FR-013 | The engineer checks for suitable reuse before writing new implementation code. | Must | For the affected task, check existing project code and conventions first, then standard library or platform features, then already installed dependencies. Stop at the first option that meets approved criteria and project safeguards. Keep the search proportionate to the task and preserve dependency approval. | approved |
 
+| FR-014 | The engineer chooses the smallest maintainable implementation that satisfies every approved acceptance criterion. | Must | Use the existing design where suitable, include the supporting changes and verification needed to finish the task, and preserve existing safeguards. Require a task-related reason for added complexity. Use the existing scope decision procedure if a proposed simplification would change approved criteria. | approved |
+
 ## Non-Functional Requirements
 | ID | Category | Requirement | How it's measured | Status |
 |---|---|---|---|---|
@@ -62,3 +64,4 @@ Synthetic fixture data only. No credentials, real accounts, deployments or appli
 | 2026-11-29 | 0.12 | Stage 3: validate Codex agent schema/inheritance, explicit domain-skill loading and safe custom-agent preservation. | FR-011 |
 | 2026-12-03 | 0.13 | Add a repeatable efficiency baseline for future workflow improvements. | FR-012 |
 | 2026-12-03 | 0.14 | Add the ordered reuse check to the engineer role. | FR-013 |
+| 2026-12-03 | 0.15 | Guide engineers to choose the smallest maintainable change that meets all approved criteria. | FR-014 |
