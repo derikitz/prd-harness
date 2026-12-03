@@ -74,6 +74,12 @@ The two preparers repeat the small installer invocation; snapshot/file-writing h
 | Codex guide | .claude/harness/codex-agents.md | Documents inherited permissions/skills/effort, supported opt-in capability reductions, model/custom-file behavior and live evidence limits. Linked from README/WORKFLOW. No native capability settings are installed. |
 | Agent fixtures | scripts/codex-agents.test.js | Verify role schema, escaped/omitted models, declared installed domain references, retained invocation policy, parent/local byte preservation, marked updates/custom skips and optional standard-library TOML parsing. No live agents/models used. |
 
+## Efficiency baseline
+
+| Item | Location | Purpose and connections |
+| --- | --- | --- |
+| Reuse fixture generator | `scripts/scenarios/efficiency-reuse.js` | Creates a fresh disposable project using the local installer and the existing `writeProject` helper. Seeds one ready CLI task and an existing formatter. Used by the baseline runbook alongside the decision blocker generator. Requires a new absolute directory and performs no model calls. |
+
 ## Libraries Used
 - Node built-ins `fs`, `path`, `os`, `crypto`, `child_process`, `assert/strict` — fixture generation and assertions.
 - Node built-in `node:test` — scenario checker regression cases.

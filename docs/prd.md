@@ -1,8 +1,8 @@
 ---
 title: Harness scenario checks
-version: 0.12
+version: 0.13
 status: approved
-updated: 2026-11-29
+updated: 2026-12-03
 ---
 
 # PRD: Harness scenario checks
@@ -33,6 +33,8 @@ The coordinator increment makes the main session responsible for finishing task 
 
 | FR-011 | Codex agent generation matches documented schema and distinguishes inherited settings from skill preloads and role instructions. | Must | Validate all four generated roles, optional exact models, TOML syntax, installed domain skill references and native workflow policy preservation. Make declared domain-skill loading explicit without pretending Claude preloads/tool restrictions transfer to Codex. Preserve parent settings, model/effort defaults, shell access and user-owned agent files, including ordinary harness references; conservatively skip unmarked legacy agents. Document supported capability reductions without enabling flags or inventing per-agent sandbox overrides. Separate local parsing/config evidence from unrun live agent behavior; no new model/network calls or dependencies. | approved |
 
+| FR-012 | A maintainer can establish an efficiency baseline before changing the harness workflow. | Must | Provide repeatable disposable cases for a small reuse opportunity and a decision blocker or handoff. Record the harness revision, host/model and settings where observed, initial task state, correctness, scope and orchestration effort. Separate local checks from live results, mark unavailable usage explicitly, and keep live exercises opt-in. | approved |
+
 ## Non-Functional Requirements
 | ID | Category | Requirement | How it's measured | Status |
 |---|---|---|---|---|
@@ -56,3 +58,4 @@ Synthetic fixture data only. No credentials, real accounts, deployments or appli
 | 2026-11-28 | 0.10 | Audit reviewer permission claims; user explicitly retains shell access and instruction-based read-only restrictions. | FR-009 |
 | 2026-11-29 | 0.11 | Stage 2: require explicit invocation for mutating/delegating workflows, generate Codex-native skill policy and document loading/host limits. | FR-010 |
 | 2026-11-29 | 0.12 | Stage 3: validate Codex agent schema/inheritance, explicit domain-skill loading and safe custom-agent preservation. | FR-011 |
+| 2026-12-03 | 0.13 | Add a repeatable efficiency baseline for future workflow improvements. | FR-012 |

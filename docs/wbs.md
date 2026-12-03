@@ -1,6 +1,6 @@
 ---
-prd_version: 0.12
-updated: 2026-11-29
+prd_version: 0.13
+updated: 2026-12-03
 ---
 
 # WBS: Harness scenario checks
@@ -13,6 +13,7 @@ updated: 2026-11-29
   - 1.4 Mixed-board project briefing exercise and file checker
   - 1.5 Incomplete-evidence milestone walkthrough exercise and file checker
   - 1.6 Confirmed-preference exercise and file checker
+  - 1.7 Efficiency baseline exercises and measurement record
 - 2 Coordinator workflow
   - 2.1 Finalization ownership and tracked task-path resolution
   - 2.2 Task scope guardrails and local change-report checks
@@ -31,6 +32,7 @@ updated: 2026-11-29
 | 1.4 | Project briefing | Mixed-board fixture, immutable-state checks, operator evidence, tests and live runbook | FR-004, NFR-001 | — | S | done |
 | 1.5 | Milestone walkthrough | Partial-flow fixture, immutable-state checks, operator evidence, tests and live runbook | FR-005, NFR-001 | — | S | done |
 | 1.6 | Confirmed preference | Consent/decline/reuse fixture, scoped local edit assertions, exclusive capture, tests and live runbook | FR-006, NFR-001 | — | S | done |
+| 1.7 | Efficiency baseline | Reuse and decision fixtures, repeatable run protocol and recorded local results | FR-012, NFR-001 | — | S | done |
 | 2.1 | Coordinator finalization | Exact task-path resolver, cross-run shared bookkeeping reconciliation, closeout/recovery instructions and Git fixture tests | FR-007 | — | S | done |
 | 2.2 | Task scope guardrails | Scoped delegation/deviation procedure, read-only Git change-report checker and fixture tests | FR-008 | — | S | done |
 | 2.3 | Skill invocation and loading | Explicit Claude/Codex workflow policy, safe generated metadata and installation tests | FR-010 | — | S | done |
@@ -38,4 +40,4 @@ updated: 2026-11-29
 | 8.1 | Reviewer permission audit | Accurate host permission guidance, shell side-effect restrictions, configuration fixtures and live runbook | FR-009 | — | S | done |
 
 ## Coverage Check
-All approved requirements map to 1.1–1.6, 2.1–2.4 or 8.1. Further work will be planned separately.
+All approved requirements map to 1.1–1.7, 2.1–2.4 or 8.1. Further work will be planned separately.
