@@ -1,6 +1,6 @@
 ---
 title: Harness scenario checks
-version: 0.13
+version: 0.14
 status: approved
 updated: 2026-12-03
 ---
@@ -35,6 +35,8 @@ The coordinator increment makes the main session responsible for finishing task 
 
 | FR-012 | A maintainer can establish an efficiency baseline before changing the harness workflow. | Must | Provide repeatable disposable cases for a small reuse opportunity and a decision blocker or handoff. Record the harness revision, host/model and settings where observed, initial task state, correctness, scope and orchestration effort. Separate local checks from live results, mark unavailable usage explicitly, and keep live exercises opt-in. | approved |
 
+| FR-013 | The engineer checks for suitable reuse before writing new implementation code. | Must | For the affected task, check existing project code and conventions first, then standard library or platform features, then already installed dependencies. Stop at the first option that meets approved criteria and project safeguards. Keep the search proportionate to the task and preserve dependency approval. | approved |
+
 ## Non-Functional Requirements
 | ID | Category | Requirement | How it's measured | Status |
 |---|---|---|---|---|
@@ -59,3 +61,4 @@ Synthetic fixture data only. No credentials, real accounts, deployments or appli
 | 2026-11-29 | 0.11 | Stage 2: require explicit invocation for mutating/delegating workflows, generate Codex-native skill policy and document loading/host limits. | FR-010 |
 | 2026-11-29 | 0.12 | Stage 3: validate Codex agent schema/inheritance, explicit domain-skill loading and safe custom-agent preservation. | FR-011 |
 | 2026-12-03 | 0.13 | Add a repeatable efficiency baseline for future workflow improvements. | FR-012 |
+| 2026-12-03 | 0.14 | Add the ordered reuse check to the engineer role. | FR-013 |

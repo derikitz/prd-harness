@@ -79,6 +79,7 @@ The two preparers repeat the small installer invocation; snapshot/file-writing h
 | Item | Location | Purpose and connections |
 | --- | --- | --- |
 | Reuse fixture generator | `scripts/scenarios/efficiency-reuse.js` | Creates a fresh disposable project using the local installer and the existing `writeProject` helper. Seeds one ready CLI task and an existing formatter. Used by the baseline runbook alongside the decision blocker generator. Requires a new absolute directory and performs no model calls. |
+| Engineer reuse check | `.claude/agents/engineer.md` | Guides the engineer from existing project solutions to standard library or platform features, then installed dependencies. The installer copies the Claude role and the adapters carry the same instruction body into Codex and Cursor. |
 
 ## Libraries Used
 - Node built-ins `fs`, `path`, `os`, `crypto`, `child_process`, `assert/strict` — fixture generation and assertions.
