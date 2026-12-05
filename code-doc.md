@@ -81,6 +81,7 @@ The two preparers repeat the small installer invocation; snapshot/file-writing h
 | Reuse fixture generator | `scripts/scenarios/efficiency-reuse.js` | Creates a fresh disposable project using the local installer and the existing `writeProject` helper. Seeds one ready CLI task and an existing formatter. Used by the baseline runbook alongside the decision blocker generator. Requires a new absolute directory and performs no model calls. |
 | Engineer reuse check | `.claude/agents/engineer.md` | Guides the engineer from existing project solutions to standard library or platform features, then installed dependencies. The installer copies the Claude role and the adapters carry the same instruction body into Codex and Cursor. |
 | Engineer implementation choice | `.claude/agents/engineer.md` | Extends the engineer's scope step with guidance on the smallest maintainable change that meets all acceptance criteria. Uses the same Claude source and Codex/Cursor adapters as the reuse check. |
+| Scope simplification proposals | `.claude/agents/engineer.md`, `.claude/harness/scope-guardrails.md` | Routes meaningful scope tradeoffs to the main session. Optional decisions use PRD Open Questions and blockers use the existing Decision Inbox and parking flow. Both feed `/questions`. |
 
 ## Libraries Used
 - Node built-ins `fs`, `path`, `os`, `crypto`, `child_process`, `assert/strict` — fixture generation and assertions.

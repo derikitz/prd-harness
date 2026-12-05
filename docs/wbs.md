@@ -1,6 +1,6 @@
 ---
-prd_version: 0.15
-updated: 2026-12-03
+prd_version: 0.16
+updated: 2026-12-06
 ---
 
 # WBS: Harness scenario checks
@@ -22,6 +22,7 @@ updated: 2026-12-03
 - 3 Implementation and review efficiency
   - 3.1 Ordered reuse check before implementation
   - 3.2 Smallest maintainable implementation
+  - 3.3 Scope decisions for proposed simplifications
 - 8 Security (enabler)
   - 8.1 Reviewer permission audit and accurate enforcement claims
   - Fixture isolation and integrity are acceptance criteria of 1.1–1.6; coordinator cleanup/staging boundaries are covered by 2.1.
@@ -42,7 +43,8 @@ updated: 2026-12-03
 | 2.4 | Codex agent compatibility | Validated role TOML, explicit domain-skill loading, safe agent updates and inheritance guide | FR-011 | — | S | done |
 | 3.1 | Ordered reuse check | Short engineer guidance applied through existing role generation | FR-013 | — | S | done |
 | 3.2 | Smallest maintainable implementation | Engineer guidance for complete changes with necessary complexity only | FR-014 | 3.1 | S | done |
+| 3.3 | Scope decisions for simplifications | Engineer and scope guidance for routing proposals through existing questions and approvals | FR-015 | 3.2 | S | done |
 | 8.1 | Reviewer permission audit | Accurate host permission guidance, shell side-effect restrictions, configuration fixtures and live runbook | FR-009 | — | S | done |
 
 ## Coverage Check
-All approved requirements map to 1.1–1.7, 2.1–2.4, 3.1–3.2 or 8.1. Further work will be planned separately.
+All approved requirements map to 1.1–1.7, 2.1–2.4, 3.1–3.3 or 8.1. Further work will be planned separately.

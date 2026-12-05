@@ -1,8 +1,8 @@
 ---
 title: Harness scenario checks
-version: 0.15
+version: 0.16
 status: approved
-updated: 2026-12-03
+updated: 2026-12-06
 ---
 
 # PRD: Harness scenario checks
@@ -39,6 +39,8 @@ The coordinator increment makes the main session responsible for finishing task 
 
 | FR-014 | The engineer chooses the smallest maintainable implementation that satisfies every approved acceptance criterion. | Must | Use the existing design where suitable, include the supporting changes and verification needed to finish the task, and preserve existing safeguards. Require a task-related reason for added complexity. Use the existing scope decision procedure if a proposed simplification would change approved criteria. | approved |
 
+| FR-015 | The engineer surfaces worthwhile simplifications that would change approved scope. | Must | Identify the affected criterion and tradeoff, and use the existing decision workflow. Continue under approved scope when the current approach is viable. Park for a decision only when affected work cannot proceed. Require explicit approval and reconcile planning records before implementing revised scope. | approved |
+
 ## Non-Functional Requirements
 | ID | Category | Requirement | How it's measured | Status |
 |---|---|---|---|---|
@@ -65,3 +67,4 @@ Synthetic fixture data only. No credentials, real accounts, deployments or appli
 | 2026-12-03 | 0.13 | Add a repeatable efficiency baseline for future workflow improvements. | FR-012 |
 | 2026-12-03 | 0.14 | Add the ordered reuse check to the engineer role. | FR-013 |
 | 2026-12-03 | 0.15 | Guide engineers to choose the smallest maintainable change that meets all approved criteria. | FR-014 |
+| 2026-12-06 | 0.16 | Route proposed scope simplifications through the existing decision workflow. | FR-015 |
