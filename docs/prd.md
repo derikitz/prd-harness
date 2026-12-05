@@ -1,6 +1,6 @@
 ---
 title: Harness scenario checks
-version: 0.16
+version: 0.17
 status: approved
 updated: 2026-12-06
 ---
@@ -41,6 +41,8 @@ The coordinator increment makes the main session responsible for finishing task 
 
 | FR-015 | The engineer surfaces worthwhile simplifications that would change approved scope. | Must | Identify the affected criterion and tradeoff, and use the existing decision workflow. Continue under approved scope when the current approach is viable. Park for a decision only when affected work cannot proceed. Require explicit approval and reconcile planning records before implementing revised scope. | approved |
 
+| FR-016 | The engineer traces the affected change and preserves existing safeguards. | Must | Check relevant callers and related artifacts before editing, trace defects to their shared cause where applicable, and verify affected consumers. Preserve validation, data-loss protections, security, accessibility, and required error handling. | approved |
+
 ## Non-Functional Requirements
 | ID | Category | Requirement | How it's measured | Status |
 |---|---|---|---|---|
@@ -68,3 +70,4 @@ Synthetic fixture data only. No credentials, real accounts, deployments or appli
 | 2026-12-03 | 0.14 | Add the ordered reuse check to the engineer role. | FR-013 |
 | 2026-12-03 | 0.15 | Guide engineers to choose the smallest maintainable change that meets all approved criteria. | FR-014 |
 | 2026-12-06 | 0.16 | Route proposed scope simplifications through the existing decision workflow. | FR-015 |
+| 2026-12-06 | 0.17 | Add guidance for complete changes, root-cause fixes and preserved safeguards. | FR-016 |
