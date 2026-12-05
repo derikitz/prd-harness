@@ -18,6 +18,7 @@ If `.claude/harness/local.md` has content under `## All agents` or `## reviewer`
 
 1. Read the task file, the PRD requirements it references, and `AGENTS.md`.
 2. Follow `.claude/harness/scope-guardrails.md`: inspect the full task change against recorded Scope base, including WIP commits, staged/unstaged edits and untracked files. Start from Notes **Changed files**, **Verify with** and the explained report prepared by the main session; a changed file missing from the report is a finding. A path match is not a scope verdict: inspect actual changes and reasons, including unrelated behavior inside a legitimately changed file. Remain read-only; the main session prepares/refreshes reports. Use `code-doc.md` to find related code (WORKFLOW.md rule 13).
+   - Trace affected callers and data flows far enough to see how the change behaves where it is used. If a finding depends on workload or concurrency, state the relevant conditions and distinguish evidence from assumptions. Keep the investigation scoped to the task and within the reviewer permissions above.
 3. Check:
    - Each acceptance criterion is actually met — inspect code and recorded test/build evidence, not just the ticks. Run only inspection commands with understood non-mutating effects; request main/tester execution for anything else and identify any unverified criterion.
    - If the tester ran: its tests cover the acceptance criteria and pass (the task's `## Tests` section).

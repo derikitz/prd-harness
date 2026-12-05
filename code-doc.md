@@ -83,6 +83,7 @@ The two preparers repeat the small installer invocation; snapshot/file-writing h
 | Engineer implementation choice | `.claude/agents/engineer.md` | Extends the engineer's scope step with guidance on the smallest maintainable change that meets all acceptance criteria. Uses the same Claude source and Codex/Cursor adapters as the reuse check. |
 | Scope simplification proposals | `.claude/agents/engineer.md`, `.claude/harness/scope-guardrails.md` | Routes meaningful scope tradeoffs to the main session. Optional decisions use PRD Open Questions and blockers use the existing Decision Inbox and parking flow. Both feed `/questions`. |
 | Implementation completeness | `.claude/agents/engineer.md` | Guides the engineer to trace affected consumers and supporting artifacts, fix shared causes where justified, and preserve safeguards when simplifying. |
+| Review context | `.claude/agents/reviewer.md` | Directs the reviewer to examine affected callers and data flows, and to state material operating assumptions without broadening the review. |
 
 ## Libraries Used
 - Node built-ins `fs`, `path`, `os`, `crypto`, `child_process`, `assert/strict` — fixture generation and assertions.

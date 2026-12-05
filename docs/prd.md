@@ -1,6 +1,6 @@
 ---
 title: Harness scenario checks
-version: 0.17
+version: 0.18
 status: approved
 updated: 2026-12-06
 ---
@@ -43,6 +43,8 @@ The coordinator increment makes the main session responsible for finishing task 
 
 | FR-016 | The engineer traces the affected change and preserves existing safeguards. | Must | Check relevant callers and related artifacts before editing, trace defects to their shared cause where applicable, and verify affected consumers. Preserve validation, data-loss protections, security, accessibility, and required error handling. | approved |
 
+| FR-017 | The reviewer evaluates changed behavior in context. | Must | Inspect affected callers and data flows alongside the diff. State workload or concurrency assumptions when they materially affect a finding. Keep inspection within existing role permissions and task scope. | approved |
+
 ## Non-Functional Requirements
 | ID | Category | Requirement | How it's measured | Status |
 |---|---|---|---|---|
@@ -71,3 +73,4 @@ Synthetic fixture data only. No credentials, real accounts, deployments or appli
 | 2026-12-03 | 0.15 | Guide engineers to choose the smallest maintainable change that meets all approved criteria. | FR-014 |
 | 2026-12-06 | 0.16 | Route proposed scope simplifications through the existing decision workflow. | FR-015 |
 | 2026-12-06 | 0.17 | Add guidance for complete changes, root-cause fixes and preserved safeguards. | FR-016 |
+| 2026-12-06 | 0.18 | Guide reviewers to inspect connected behavior and state material workload assumptions. | FR-017 |

@@ -1,5 +1,5 @@
 ---
-prd_version: 0.17
+prd_version: 0.18
 updated: 2026-12-06
 ---
 
@@ -24,6 +24,7 @@ updated: 2026-12-06
   - 3.2 Smallest maintainable implementation
   - 3.3 Scope decisions for proposed simplifications
   - 3.4 Implementation completeness and safeguards
+  - 3.5 Review context and operating assumptions
 - 8 Security (enabler)
   - 8.1 Reviewer permission audit and accurate enforcement claims
   - Fixture isolation and integrity are acceptance criteria of 1.1–1.6; coordinator cleanup/staging boundaries are covered by 2.1.
@@ -46,7 +47,8 @@ updated: 2026-12-06
 | 3.2 | Smallest maintainable implementation | Engineer guidance for complete changes with necessary complexity only | FR-014 | 3.1 | S | done |
 | 3.3 | Scope decisions for simplifications | Engineer and scope guidance for routing proposals through existing questions and approvals | FR-015 | 3.2 | S | done |
 | 3.4 | Implementation completeness | Engineer guidance for checking affected artifacts, fixing shared causes and protecting safeguards | FR-016 | 3.3 | S | done |
+| 3.5 | Review context | Reviewer guidance for connected behavior and material workload assumptions | FR-017 | 3.4 | S | done |
 | 8.1 | Reviewer permission audit | Accurate host permission guidance, shell side-effect restrictions, configuration fixtures and live runbook | FR-009 | — | S | done |
 
 ## Coverage Check
-All approved requirements map to 1.1–1.7, 2.1–2.4, 3.1–3.4 or 8.1. Further work will be planned separately.
+All approved requirements map to 1.1–1.7, 2.1–2.4, 3.1–3.5 or 8.1. Further work will be planned separately.
