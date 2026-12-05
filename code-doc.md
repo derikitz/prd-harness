@@ -84,6 +84,7 @@ The two preparers repeat the small installer invocation; snapshot/file-writing h
 | Scope simplification proposals | `.claude/agents/engineer.md`, `.claude/harness/scope-guardrails.md` | Routes meaningful scope tradeoffs to the main session. Optional decisions use PRD Open Questions and blockers use the existing Decision Inbox and parking flow. Both feed `/questions`. |
 | Implementation completeness | `.claude/agents/engineer.md` | Guides the engineer to trace affected consumers and supporting artifacts, fix shared causes where justified, and preserve safeguards when simplifying. |
 | Review context | `.claude/agents/reviewer.md` | Directs the reviewer to examine affected callers and data flows, and to state material operating assumptions without broadening the review. |
+| Actionable review findings | `.claude/agents/reviewer.md` | Guides the reviewer to verify evidence, describe concrete failure cases and fixes, and separate required fixes from suggestions under the existing verdict. |
 
 ## Libraries Used
 - Node built-ins `fs`, `path`, `os`, `crypto`, `child_process`, `assert/strict` — fixture generation and assertions.

@@ -32,4 +32,6 @@ If `.claude/harness/local.md` has content under `## All agents` or `## reviewer`
 4. Give a verdict of **PASS** or **FAIL**, or **BLOCKED** for a missing user decision as described above.
    - FAIL: any unmet criterion, unexplained/out-of-scope change or any Critical/High security finding. List each required fix with `file:line` and what must change. A missing scope decision returns BLOCKED instead; don't waive a scope violation by accepting a reason string.
    - Medium/Low security findings: list them separately so the orchestrator can record them in `docs/security.md`.
-   - Style points unrelated to the criteria are suggestions, not failures.
+   - Put required fixes and optional suggestions in separate lists under the verdict. Apply the verdict and security severity rules above. Style and simplification suggestions that do not affect those rules stay optional.
+   - Confirm the evidence before reporting. Check relevant exports, registrations, configuration, and other dynamic references before calling code unused. State any uncertainty that could change the conclusion.
+   - For each finding, cite the location and describe the behavior in a concrete case, its observable consequence, the smallest practical fix, and what remains at risk if it is deferred. Use inspected code and available verification evidence within the existing reviewer permissions.

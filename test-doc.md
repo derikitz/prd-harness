@@ -21,6 +21,7 @@ Historical package checks are mostly manual. Automated suites cover local scenar
 ## Test Cases
 | Case | Covers (task / requirement) | Type | Location or steps | Last result |
 |---|---|---|---|---|
+| Actionable review findings | T-3.6-a / FR-018 | Installation smoke and regression | Compare the installed role instructions across Claude, Codex, and Cursor. Run all existing Node test suites under `scripts/`. | 2026-12-06 Installation matched and 202/202 tests passed. Live behavior unmeasured. |
 | Review context | T-3.5-a / FR-017 | Installation smoke and regression | Compare the installed role instructions across Claude, Codex, and Cursor. Run `node --test scripts/reviewer-permissions.test.js scripts/codex-agents.test.js`. | 2026-12-06 Installation matched and 12/12 tests passed. Live behavior unmeasured. |
 | Implementation completeness | T-3.4-a / FR-016 | Installation smoke and regression | Compare the installed role instructions across Claude, Codex, and Cursor. Run `node --test scripts/codex-agents.test.js scripts/skill-invocation.test.js`. | 2026-12-06 Installation matched and 19/19 tests passed. Live behavior unmeasured. |
 | Scope simplification decisions | T-3.3-a / FR-015 | Installation smoke and existing regressions | Verify installed engineer and scope guidance for Claude, Codex and Cursor. Run the decision blocker, interrupted questions and Codex agent suites under `scripts/`. | 2026-12-06 installation matched and 69/69 tests passed. Live proposal routing remains unmeasured. |

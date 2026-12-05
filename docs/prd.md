@@ -1,6 +1,6 @@
 ---
 title: Harness scenario checks
-version: 0.18
+version: 0.19
 status: approved
 updated: 2026-12-06
 ---
@@ -45,6 +45,8 @@ The coordinator increment makes the main session responsible for finishing task 
 
 | FR-017 | The reviewer evaluates changed behavior in context. | Must | Inspect affected callers and data flows alongside the diff. State workload or concurrency assumptions when they materially affect a finding. Keep inspection within existing role permissions and task scope. | approved |
 
+| FR-018 | Review findings are supported by evidence and explain what to do. | Must | Confirm evidence including relevant dynamic references before claiming code is unused. Explain the concrete case, observable consequence, smallest practical fix and impact of deferring it. Separate required fixes from optional suggestions under existing verdict and severity rules. | approved |
+
 ## Non-Functional Requirements
 | ID | Category | Requirement | How it's measured | Status |
 |---|---|---|---|---|
@@ -74,3 +76,4 @@ Synthetic fixture data only. No credentials, real accounts, deployments or appli
 | 2026-12-06 | 0.16 | Route proposed scope simplifications through the existing decision workflow. | FR-015 |
 | 2026-12-06 | 0.17 | Add guidance for complete changes, root-cause fixes and preserved safeguards. | FR-016 |
 | 2026-12-06 | 0.18 | Guide reviewers to inspect connected behavior and state material workload assumptions. | FR-017 |
+| 2026-12-06 | 0.19 | Make review findings concrete, verified, actionable and explicit about whether they block. | FR-018 |
