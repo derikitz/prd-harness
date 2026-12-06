@@ -2,6 +2,8 @@
 
 Follow WORKFLOW.md, the Commands overrides in local.md, and the numbered steps in `.claude/commands/next.md` referenced below. The main session manages the board and delegates only to the requested role. Accept either an optional `--limit=N` (positive whole number, default 2) or `--resume <task-id>`. Stop on unknown, incomplete or combined arguments before claiming anything. Process tasks sequentially.
 
+If the main checkout has `.claude/harness/run-limits.json`, follow `run-limits.md` before starting work. Use the effective batch limit. If a limit prevents the next claim or handoff, report the limit and preserve the continuation point.
+
 For `--resume <task-id>`, follow the recovery procedure below instead of queue selection and ordinary claiming in steps 1–2. Use the returned token and existing worktree, and apply steps 3–4 as needed for the first unfinished action on the named task only. Then report and stop. If recovery fails, report the reason and stop.
 
 If the user requests effort tracking, follow the opt-in observations in `run-visibility.md` during ordinary task updates.

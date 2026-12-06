@@ -111,6 +111,7 @@ The two preparers repeat the small installer invocation; snapshot/file-writing h
 | --- | --- | --- |
 | `report`, `readEffort` | `.claude/harness/task-report.js` | Read an exact task from the existing board and Log, summarize task state and workflow transitions, and present opt-in metrics with coverage and usage source. Called only by the read-only task report CLI. |
 | Run visibility guide | `.claude/harness/run-visibility.md` | Describes opt-in observations inside the existing task Log and explains the evidence and usage boundaries of the report. |
+| `readRunLimits`, `planBatch` | `.claude/harness/run-limits.js` | Validates optional project-owned settings and computes an effective batch limit. Board claim paths use the reader under the existing shared lock. The command procedures apply batch and supplemental handoff limits. |
 
 ## Libraries Used
 - Node built-ins `fs`, `path`, `os`, `crypto`, `child_process`, `assert/strict` — fixture generation and assertions.

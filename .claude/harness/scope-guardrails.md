@@ -17,6 +17,8 @@ In `/next` and role runs, add the following to the validated brief before delega
 
 Keep the prompt to the next action and the evidence it needs. The task record and actual diff remain the basis for scope and verification checks.
 
+When the project has opted into `maxContextFiles`, apply it to supplemental handoff references as described in `run-limits.md`. Continue to pass required scope, policy and verification evidence.
+
 ## Verification evidence
 
 - With each required check, record its command or manual procedure, result and tested state in the task's Tests section (or Notes for main-session checks). Use a full Git commit ID when the check ran against that revision's inputs with no relevant local overrides. Otherwise capture the working inputs below, including relevant source, tests, configuration and fixtures. Evidence can be shared by checks that ran against the same inputs.

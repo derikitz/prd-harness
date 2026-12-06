@@ -3,6 +3,7 @@
 Historical package checks are mostly manual. Automated suites cover local scenario checkers; live agent behavior is assessed separately through their runbooks.
 
 ## How to Run
+- Project run limits (T-7.2-a / FR-028): `node --test scripts/run-limits.test.js` checks validation, batch caps, shared claim capacity, role recovery and installation preservation in disposable projects. See Visibility in code-doc.md.
 - Task report (T-7.1-a / FR-027): `node --test scripts/task-report.test.js` checks read-only task state, workflow transitions, partial and unavailable metrics, and malformed records in disposable projects. See Visibility in code-doc.md.
 - Verification exercises (T-5.3-a / FR-024): `node --test scripts/scenarios/verification-gates.test.js` checks stale evidence, scope drift and Git state. `node scripts/scenarios/verification-mutation.js` verifies that a focused check detects a fault in a temporary copy. The [verification runbook](scenarios/verification/README.md) describes separate opt-in live cases.
 - Verification freshness (T-5.1-a / FR-022): `node --test scripts/verification-state.test.js` exercises matching and changed inputs, bad or missing paths, and executable mode on POSIX, using disposable projects without Git. The CLI is mapped in code-doc.md under Verification.

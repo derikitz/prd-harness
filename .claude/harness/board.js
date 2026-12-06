@@ -7,6 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const { readRunLimits } = require('./run-limits');
 
 const STATUSES = ['todo', 'doing', 'review', 'done', 'blocked'];
 const PRIORITY_RANK = { must: 0, should: 1, could: 2 };
@@ -459,10 +460,15 @@ function claimTask(dir, id, preferred, token = '') {
   const { tasks } = readBoard(dir);
   const task = tasks.find((t) => t.id === id);
   if (!task) throw new Error(`No task ${id}`);
-  const sharedTask = tasks.find(t => t.nextRole && !t.worktree && ['doing', 'review'].includes(t.folder));
+  const active = tasks.filter(t => ['doing', 'review'].includes(t.folder));
+  const sharedTask = active.find(t => t.nextRole && !t.worktree);
   if (sharedTask) throw new Error(`Finish ${sharedTask.id} first: its role workflow is using the shared checkout`);
   if (task.folder !== 'todo' && task.folder !== 'blocked') {
     throw new Error(`${id} is in tasks/${task.folder}/, not todo/ or blocked/ — another session may be working on it`);
+  }
+  const { maxActiveTasks } = readRunLimits(dir);
+  if (maxActiveTasks !== undefined && active.length >= maxActiveTasks) {
+    throw new Error(`Active task limit reached (${active.length}/${maxActiveTasks}); finish or park an active task before claiming ${id}`);
   }
 
   const doingFile = path.join(dir, 'tasks', 'doing', path.basename(task.file));
