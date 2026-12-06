@@ -206,6 +206,7 @@ Created as the work goes on: `code-doc.md` (the code map) and `test-doc.md` (tes
 - Use `/next` when you want one task built, checked and merged in the same run. A high-risk task can involve an engineer, tester, security agent and reviewer, plus any fix round. For a shorter session, pick one [role command](#running-a-single-role) with `--limit=1`.
 - Run sessions sequentially when pacing your usage. Use `/loop 30m /next` only when there's a queue of ready tasks. Each run reads the board even when there's nothing to do.
 - Keep `code-doc.md` current. If it falls behind, run `/codedoc` instead of letting each agent search the code.
+- If the map leaves a gap, try `node .claude/harness/symbols.js <symbol-fragment>` from the task worktree. The lookup gives likely reuse candidates with file and line numbers for JavaScript, TypeScript and Python. It checks up to 200 source files and 2,000 directory entries, skips files over 64 KiB and checks a 500 ms budget between reads. It returns up to 12 results within 3 KB. Check `stopReason`, `oversized`, and the difference between `matches` and `hits.length` for omitted coverage. Inspect the source before reusing a match.
 - Let `/tasks` label risk honestly: most tasks should be `normal`, not `high`.
 
 ## Customizing

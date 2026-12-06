@@ -87,6 +87,7 @@ The two preparers repeat the small installer invocation; snapshot/file-writing h
 | Actionable review findings | `.claude/agents/reviewer.md` | Guides the reviewer to verify evidence, describe concrete failure cases and fixes, and separate required fixes from suggestions under the existing verdict. |
 | Compact role handoff | `.claude/harness/scope-guardrails.md` | Extends the validated brief with the next action and relevant paths, findings and verification evidence. Both `/next` and role runs use it and keep detailed evidence in existing task sections. |
 | Resume brief | `.claude/harness/role-runs.md` | Uses the existing task record and verified current state to identify the last completed action, remaining checks or blockers, and the next step for `/next` and role recovery. |
+| `findSymbols` | `.claude/harness/symbols.js` | Searches the current source tree on demand under file, entry, read, time and output limits. Ranks case-insensitive declaration matches by name relevance and shared paths. Returns source locations and coverage information. The engineer uses it when the code map leaves a gap. |
 
 ## Libraries Used
 - Node built-ins `fs`, `path`, `os`, `crypto`, `child_process`, `assert/strict` — fixture generation and assertions.
