@@ -3,6 +3,7 @@
 Historical package checks are mostly manual. Automated suites cover local scenario checkers; live agent behavior is assessed separately through their runbooks.
 
 ## How to Run
+- Verification freshness (T-5.1-a / FR-022): `node --test scripts/verification-state.test.js` exercises matching and changed inputs, bad or missing paths, and executable mode on POSIX, using disposable projects without Git. The CLI is mapped in code-doc.md under Verification.
 - Efficiency baseline: [reuse and decision runbook](scenarios/efficiency-baseline/README.md). Prepare disposable fixtures, run local checks, and record any opt-in live observations separately.
 - Codex agent fixtures: `node --test scripts/codex-agents.test.js` (local generation/install checks; optional Python standard-library tomllib syntax check, no model calls).
 - Skill invocation fixtures: `node --test scripts/skill-invocation.test.js` (source/generation/install metadata only; no model calls).

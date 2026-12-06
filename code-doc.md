@@ -89,6 +89,13 @@ The two preparers repeat the small installer invocation; snapshot/file-writing h
 | Resume brief | `.claude/harness/role-runs.md` | Uses the existing task record and verified current state to identify the last completed action, remaining checks or blockers, and the next step for `/next` and role recovery. |
 | `findSymbols` | `.claude/harness/symbols.js` | Searches the current source tree on demand under file, entry, read, time and output limits. Ranks case-insensitive declaration matches by name relevance and shared paths. Returns source locations and coverage information. The engineer uses it when the code map leaves a gap. |
 
+## Verification
+
+| Item | Location | Purpose and connections |
+| --- | --- | --- |
+| `fingerprint` and `run` | `.claude/harness/verification-state.js` | Captures or compares the caller's explicit working files using canonical path, executable mode and content digests. The installed CLI distinguishes match, stale and comparison errors. Used by testers, reviewers and the main session through the guardrail guidance. |
+| Verification evidence | `.claude/harness/scope-guardrails.md` | Defines how to attach a tested revision or working inputs to check results in existing task records and confirm coverage before reusing them. |
+
 ## Libraries Used
 - Node built-ins `fs`, `path`, `os`, `crypto`, `child_process`, `assert/strict` — fixture generation and assertions.
 - Node built-in `node:test` — scenario checker regression cases.

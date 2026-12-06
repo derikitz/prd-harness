@@ -38,6 +38,8 @@ Follow `.claude/harness/WORKFLOW.md`, and read `.claude/harness/parallel.md` for
    | `normal` | `tester` → `reviewer` |
    | `high` | `tester` → `security` → `reviewer` |
 
+   - Apply the verification evidence rules in scope-guardrails.md before reusing required results and again before finalization if relevant inputs changed.
+
    - **Fixes:** if a check returns FAIL, continue the *same* engineer (SendMessage to its agent ID) with the findings. Record what the fix changed. If it only corrects explanatory text and leaves behavior and verification unchanged, re-run the requesting check and the checks after it. For every other fix, run tester, then security for high-risk tasks, then reviewer. This includes fixes to tests, executable instructions and configuration. Track one fix round per checker across the task, including when an earlier check runs again.
    - If the reviewer reports Medium/Low security findings that weren't fixed, add them to Open Findings in `docs/security.md` in the worktree (create it from `.claude/harness/templates/security.md` if missing).
    - **Missing user decision:** if a checker returns BLOCKED, save or update its Decision Inbox block under task Notes, preserve established findings, set `blocked_by: decision`, and park in `tasks/blocked/` using step 6. Put the question and why it blocks work in the dated Log entry and suggest `/questions` (Codex: `$questions`), then stop. Don't send a missing decision through a code-fix round or count BLOCKED as PASS.

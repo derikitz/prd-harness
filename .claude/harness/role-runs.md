@@ -32,4 +32,4 @@ Keep the brief to three points:
 - Outstanding criteria, findings, required checks, or blockers that affect the next step.
 - The first unfinished action, who should take it, and any prerequisite it still needs.
 
-Reuse confirmed work and valid verification evidence, applying the existing scope and retest rules if the change differs from what was checked. For older tasks, derive the brief from Notes, criteria, tests and Log when Progress is absent. Pass the brief with the compact role handoff whenever delegation is needed. On interruption, update Progress and preserve earlier checkpoints in Log.
+Reuse confirmed work and check verification evidence for freshness as described in scope-guardrails.md. Apply the existing scope and retest rules if the change differs from what was checked. For older tasks, derive the brief from Notes, criteria, tests and Log when Progress is absent. Pass the brief with the compact role handoff whenever delegation is needed. On interruption, update Progress and preserve earlier checkpoints in Log.

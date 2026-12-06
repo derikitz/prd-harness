@@ -13,9 +13,16 @@ In `/next` and role runs, add the following to the validated brief before delega
 
 - Name the receiving role and its immediate action. Point to the task's scope and acceptance criteria and briefly state which criteria this role needs to address.
 - List the relevant changed or affected paths and open findings. Include any known blocker or evidence gap relevant to the next role.
-- Give the relevant verification command and recorded result, or point to the exact task section that holds the details. Mark checks that have not run as pending. Keep complete commands, findings, and results in Notes, Tests, Security, Review, or Log as appropriate.
+- Give the relevant verification command, result and evidence status, or point to the exact task section that holds the details. Mark checks that have not run as pending. Keep complete commands, findings, and results in Notes, Tests, Security, Review, or Log as appropriate.
 
 Keep the prompt to the next action and the evidence it needs. The task record and actual diff remain the basis for scope and verification checks.
+
+## Verification evidence
+
+- With each required check, record its command or manual procedure, result and tested state in the task's Tests section (or Notes for main-session checks). Use a full Git commit ID when the check ran against that revision's inputs with no relevant local overrides. Otherwise capture the working inputs below, including relevant source, tests, configuration and fixtures. Evidence can be shared by checks that ran against the same inputs.
+- From the tested project root, run `node .claude/harness/verification-state.js capture <files...>` before execution. Pass distinct, exact project-relative file paths with forward slashes. After execution, run `node .claude/harness/verification-state.js check <digest> <same files...>`. Keep the digest and complete path list with the result when both observations match. The helper accepts regular files and works without Git. Use its installed absolute path if the script lives outside the tested worktree.
+- Before relying on a previous result for review, resumption or finalization, the main session or receiving role checks its recorded state against the state now under consideration. For a commit, confirm the same revision or establish that all covered inputs are identical. For working inputs, rerun `check` with the recorded digest and paths. Exit 0 confirms those files match, exit 1 flags a mismatch, and exit 2 means a comparison could not be made. A missing, changed or unrecorded relevant input makes the result stale or unconfirmed. Retain historical results and rerun affected required checks before PASS.
+- Compare any other inputs that matter to the check separately, such as environment, generated files or a service. A match covers only the supplied paths at the observation times. When completeness cannot be established, run the required check again against the current state and report its limits.
 
 ## While working
 - Implement only the brief. Record incidental bugs/refactors/features in Notes as suggestions; don't act on them or launch investigations for them.

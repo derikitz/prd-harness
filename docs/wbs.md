@@ -1,5 +1,5 @@
 ---
-prd_version: 0.22
+prd_version: 0.23
 updated: 2026-12-06
 ---
 
@@ -30,6 +30,8 @@ updated: 2026-12-06
   - 4.1 Compact role handoffs
   - 4.2 Resume briefs from existing task records
   - 4.3 Bounded reusable symbol lookup
+- 5 Verification
+  - 5.1 Verification evidence freshness
 - 8 Security (enabler)
   - 8.1 Reviewer permission audit and accurate enforcement claims
   - Fixture isolation and integrity are acceptance criteria of 1.1–1.6; coordinator cleanup/staging boundaries are covered by 2.1.
@@ -57,7 +59,8 @@ updated: 2026-12-06
 | 4.1 | Compact role handoffs | Role prompts based on validated scope and selected task evidence | FR-019 | — | S | done |
 | 4.2 | Concise resume briefs | Shared recovery guidance for the last confirmed action and first unfinished step | FR-020 | 4.1 | S | done |
 | 4.3 | Reusable symbol lookup | On-demand lookup with ranking, scan limits, and coverage reporting | FR-021 | — | S | done |
+| 5.1 | Verification freshness | Read-only fingerprint tool and evidence rules for tester, reviewer and coordinator | FR-022 | — | S | done |
 | 8.1 | Reviewer permission audit | Accurate host permission guidance, shell side-effect restrictions, configuration fixtures and live runbook | FR-009 | — | S | done |
 
 ## Coverage Check
-All approved requirements map to 1.1–1.7, 2.1–2.4, 3.1–3.6, 4.1–4.3 or 8.1. Further work will be planned separately.
+All approved requirements map to 1.1–1.7, 2.1–2.4, 3.1–3.6, 4.1–4.3, 5.1 or 8.1. Further work will be planned separately.
