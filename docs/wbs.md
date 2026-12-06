@@ -1,5 +1,5 @@
 ---
-prd_version: 0.24
+prd_version: 0.25
 updated: 2026-12-06
 ---
 
@@ -33,6 +33,7 @@ updated: 2026-12-06
 - 5 Verification
   - 5.1 Verification evidence freshness
   - 5.2 Verification coverage and order
+  - 5.3 Verification exercises
 - 8 Security (enabler)
   - 8.1 Reviewer permission audit and accurate enforcement claims
   - Fixture isolation and integrity are acceptance criteria of 1.1–1.6; coordinator cleanup/staging boundaries are covered by 2.1.
@@ -62,7 +63,8 @@ updated: 2026-12-06
 | 4.3 | Reusable symbol lookup | On-demand lookup with ranking, scan limits, and coverage reporting | FR-021 | — | S | done |
 | 5.1 | Verification freshness | Read-only fingerprint tool and evidence rules for tester, reviewer and coordinator | FR-022 | — | S | done |
 | 5.2 | Verification coverage and order | Concise coverage and gap guidance in existing role tests and reviews | FR-023 | 5.1 | S | done |
+| 5.3 | Verification exercises | Isolated fault check, independent local assertions and opt-in live runbook | FR-024 | 5.1, 5.2 | S | done |
 | 8.1 | Reviewer permission audit | Accurate host permission guidance, shell side-effect restrictions, configuration fixtures and live runbook | FR-009 | — | S | done |
 
 ## Coverage Check
-All approved requirements map to 1.1–1.7, 2.1–2.4, 3.1–3.6, 4.1–4.3, 5.1–5.2 or 8.1. Further work will be planned separately.
+All approved requirements map to 1.1–1.7, 2.1–2.4, 3.1–3.6, 4.1–4.3, 5.1–5.3 or 8.1. Further work will be planned separately.
