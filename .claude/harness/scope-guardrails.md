@@ -13,7 +13,7 @@ In `/next` and role runs, add the following to the validated brief before delega
 
 - Name the receiving role and its immediate action. Point to the task's scope and acceptance criteria and briefly state which criteria this role needs to address.
 - List the relevant changed or affected paths and open findings. Include any known blocker or evidence gap relevant to the next role.
-- Give the relevant verification command, result and evidence status, or point to the exact task section that holds the details. Mark checks that have not run as pending. Keep complete commands, findings, and results in Notes, Tests, Security, Review, or Log as appropriate.
+- Give the relevant verification command, result and evidence status, or point to the exact task section that holds the details. Carry forward material coverage gaps and identify required checks that are pending. Keep complete commands, findings, and results in Notes, Tests, Security, Review, or Log as appropriate.
 
 Keep the prompt to the next action and the evidence it needs. The task record and actual diff remain the basis for scope and verification checks.
 

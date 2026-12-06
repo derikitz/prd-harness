@@ -21,7 +21,7 @@ If `.claude/harness/local.md` has content under `## All agents` or `## reviewer`
    - Trace affected callers and data flows far enough to see how the change behaves where it is used. If a finding depends on workload or concurrency, state the relevant conditions and distinguish evidence from assumptions. Keep the investigation scoped to the task and within the reviewer permissions above.
 3. Check:
    - Each acceptance criterion is actually met — inspect code and recorded test/build evidence, not just the ticks. Run only inspection commands with understood non-mutating effects; request main/tester execution for anything else and identify any unverified criterion.
-   - If testing is required, confirm the relevant checks cover the acceptance criteria, pass, and apply to the reviewed state using the verification evidence rules in scope-guardrails.md (the task's `## Tests` section).
+   - If testing is required, confirm the recorded rationale connects checks to the acceptance criteria and relevant regressions, and verify the material gaps. Required checks must pass and apply to the reviewed state using the verification evidence rules in scope-guardrails.md (the task's `## Tests` section).
    - If the security agent ran: its verdict is PASS with no open Critical/High findings (the task's `## Security` section).
    - Bug tasks (`type: bug`): the reproduction steps no longer reproduce the bug, and a regression test covers it (normal/high risk).
    - No scope creep beyond the task's Scope.

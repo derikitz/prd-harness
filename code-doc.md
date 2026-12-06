@@ -95,6 +95,7 @@ The two preparers repeat the small installer invocation; snapshot/file-writing h
 | --- | --- | --- |
 | `fingerprint` and `run` | `.claude/harness/verification-state.js` | Captures or compares the caller's explicit working files using canonical path, executable mode and content digests. The installed CLI distinguishes match, stale and comparison errors. Used by testers, reviewers and the main session through the guardrail guidance. |
 | Verification evidence | `.claude/harness/scope-guardrails.md` | Defines how to attach a tested revision or working inputs to check results in existing task records and confirm coverage before reusing them. |
+| Verification coverage and order | `.claude/agents/tester.md`, `.claude/agents/reviewer.md` | Applies focused-first execution, coverage rationale and material-gap reporting to existing task evidence. Generated roles inherit the same instructions. |
 
 ## Libraries Used
 - Node built-ins `fs`, `path`, `os`, `crypto`, `child_process`, `assert/strict` — fixture generation and assertions.

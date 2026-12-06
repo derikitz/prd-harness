@@ -1,6 +1,6 @@
 ---
 title: Harness scenario checks
-version: 0.23
+version: 0.24
 status: approved
 updated: 2026-12-06
 ---
@@ -54,6 +54,7 @@ The coordinator increment makes the main session responsible for finishing task 
 | FR-021 | The engineer can look up likely reusable symbols when the code map leaves a gap. | Must | Provide an on-demand local lookup with bounded scan time, files, bytes and output. Rank relevant symbol matches and prefer reusable source locations among comparable matches. Report limited coverage and return file and line references for inspection. Keep scanning read-only and independent of Git or model calls. | approved |
 
 | FR-022 | Verification evidence identifies the state that was checked. | Must | Record the command, result and tested revision or an explicit file fingerprint. Detect changes to covered working files, preserve historical evidence, and rerun affected required checks when evidence is stale or incomplete. Support local read-only comparison without Git. | approved |
+| FR-023 | Task verification explains coverage and starts with focused checks. | Must | Record which criteria and relevant regressions each selected check covers and any material gaps. Run focused checks before the broader checks required by the project and task risk, honoring required prerequisites. Missing required checks prevent PASS. | approved |
 
 ## Non-Functional Requirements
 | ID | Category | Requirement | How it's measured | Status |
@@ -89,3 +90,4 @@ Synthetic fixture data only. No credentials, real accounts, deployments or appli
 | 2026-12-06 | 0.21 | Resume from a concise brief of confirmed task progress and the next required step. | FR-020 |
 | 2026-12-06 | 0.22 | Add a bounded, on-demand lookup for reusable symbols. | FR-021 |
 | 2026-12-06 | 0.23 | Tie verification evidence to the revision or working files it checked. | FR-022 |
+| 2026-12-06 | 0.24 | Explain verification coverage and run focused checks first. | FR-023 |

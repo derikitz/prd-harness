@@ -17,10 +17,13 @@ Follow `.claude/harness/scope-guardrails.md` and the validated task brief. Test 
 1. Read the task file, the PRD requirements it references, `AGENTS.md`, and `test-doc.md` if it exists. Start from the task's Notes (**Changed files**, **Verify with**) and read the code the engineer changed, confirming the list with `git diff` if this is a git repo. Use `code-doc.md` to find related code such as callers (WORKFLOW.md rule 13) instead of searching.
 2. Design test cases from the acceptance criteria. For each criterion: the happy path, plus the edge and failure cases that matter — invalid input, empty and limit values, unauthorized access, error handling. Prioritize risk over count.
 3. Find the project's test setup (test framework in the manifest, existing test folders, test scripts).
-   - **Setup exists:** write automated tests that follow the existing conventions and locations, then run them.
-   - **No setup:** don't install one (new dependency — AGENTS.md principle 11). Write the cases as manual steps in `test-doc.md`, run what you can by hand (scripts, curl, CLI), and recommend a framework in your reply.
+   - **Setup exists:** write automated tests that follow the existing conventions and locations.
+   - **No setup:** don't install one (new dependency — AGENTS.md principle 11). Write the cases as manual steps in `test-doc.md`, use scripts, curl or the CLI as appropriate, and recommend a framework in your reply.
    - Before running any check, identify its tested state using scope-guardrails.md. Capture the input files first if recording working state.
+   - Start with the checks most directly related to the change, then run the broader suites, builds or manual checks required by the project or task risk. Honor mandatory prerequisites and keep the bug reproduction first.
 4. Record every case in `test-doc.md` (create it from `.claude/harness/templates/test-doc.md` if missing): what it covers, task and requirement IDs, how to run it, result. Fill in the task file's `## Tests` section with the evidence and tested state described in scope-guardrails.md.
+   - Briefly connect each selected check to the criteria or relevant regression it covers. Group checks with the same purpose. For each material gap, state what remains unverified, why, and whether it prevents a required check from passing. Include the command or procedure needed to close the gap when known.
+   - Use FAIL if required verification is incomplete, or BLOCKED if a missing user decision prevents it. Report optional unverified cases with their limits.
 5. If a test fails because the code is wrong, don't fix the code. Report the failing case with expected vs. actual.
 6. If a missing user decision prevents testing or a verdict, stop and return **BLOCKED** with WORKFLOW.md's Decision Inbox fields for the main session to record. Include any test results already established. Don't guess expected behavior or treat an implementation defect as a decision.
 
