@@ -105,6 +105,13 @@ The two preparers repeat the small installer invocation; snapshot/file-writing h
 | Accepted technical deferrals | `.claude/harness/technical-debt.md` | Defines the task Notes and approved TODO format and routes evidence of a trigger through the existing bug, task or requirement workflow. Loaded on demand from workflow and scope guardrails. |
 | On-demand deferral summary | `.claude/harness/technical-debt.md` | Uses scoped task Notes and mapped TODOs to summarize accepted decisions, flag missing limits or triggers, and cite recorded evidence without changing files or task state. |
 
+## Visibility
+
+| Item | Location | Purpose and connections |
+| --- | --- | --- |
+| `report`, `readEffort` | `.claude/harness/task-report.js` | Read an exact task from the existing board and Log, summarize task state and workflow transitions, and present opt-in metrics with coverage and usage source. Called only by the read-only task report CLI. |
+| Run visibility guide | `.claude/harness/run-visibility.md` | Describes opt-in observations inside the existing task Log and explains the evidence and usage boundaries of the report. |
+
 ## Libraries Used
 - Node built-ins `fs`, `path`, `os`, `crypto`, `child_process`, `assert/strict` — fixture generation and assertions.
 - Node built-in `node:test` — scenario checker regression cases.

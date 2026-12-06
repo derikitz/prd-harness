@@ -607,7 +607,7 @@ function finishRole(dir, id, token, outcome) {
   });
 }
 
-module.exports = { readBoard, formatBoard, run, claim, lock, unlock, taskPaths };
+module.exports = { readBoard, formatBoard, run, claim, lock, unlock, taskPaths, taskLog };
 
 if (require.main === module) {
   const args = process.argv.slice(2);

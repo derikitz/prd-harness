@@ -204,6 +204,8 @@ Created as the work goes on: `code-doc.md` (the code map) and `test-doc.md` (tes
 
 ## Tips for keeping usage low
 
+Run `node .claude/harness/task-report.js <task ID>` for a task's recorded status, handoffs, rework and available effort. Use the [task status and effort guide](.claude/harness/run-visibility.md) to opt in to tracking elapsed time and host-reported usage.
+
 - Check the board with `npx prd-harness status` in your terminal instead of `/status` when you only need the numbers.
 - Use `/next` when you want one task built, checked and merged in the same run. A high-risk task can involve an engineer, tester, security agent and reviewer, plus any fix round. For a shorter session, pick one [role command](#running-a-single-role) with `--limit=1`.
 - Run sessions sequentially when pacing your usage. Use `/loop 30m /next` only when there's a queue of ready tasks. Each run reads the board even when there's nothing to do.

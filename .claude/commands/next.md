@@ -10,6 +10,7 @@ Follow `.claude/harness/WORKFLOW.md`, and read `.claude/harness/parallel.md` for
    - Before claiming work, read `.claude/harness/finalization.md` and reconcile accumulated shared task/WBS/notes changes, including earlier runs' attributable leftovers. Do this even if no task is ready. Respect manual-commit overrides and preserve active-session/unknown work; a finished implementation may need a separate bookkeeping commit.
    - If this conversation already has an unfinished park/commit/cleanup for its previous task, read `.claude/harness/finalization.md` and resolve or explicitly hand off that owned step before picking another task. Don't sweep other sessions' work.
    - When continuing interrupted or parked work, follow the resume brief in `.claude/harness/role-runs.md` once ownership is established under the rules below. Resume from the first unfinished action supported by the task record and current state.
+   - If the user requests effort tracking, follow the opt-in observations in `.claude/harness/run-visibility.md` during ordinary task updates.
 1. **Pick.** Run `node .claude/harness/board.js --json`.
    - An in-progress task with `nextRole` belongs to the role workflow, even when explicitly named. Report its next role and claim status; use the recovery procedure in `.claude/harness/role-runs.md` for an exhausted role session.
    - Tasks in `inProgress` belong to other sessions — never take them over. Mention them in one line.

@@ -1,5 +1,5 @@
 ---
-prd_version: 0.27
+prd_version: 0.28
 updated: 2026-12-06
 ---
 
@@ -37,6 +37,8 @@ updated: 2026-12-06
 - 6 Technical debt
   - 6.1 Accepted limits and follow-up
   - 6.2 On-demand deferral summary
+- 7 Visibility and controls
+  - 7.1 Task status and effort
 - 8 Security (enabler)
   - 8.1 Reviewer permission audit and accurate enforcement claims
   - Fixture isolation and integrity are acceptance criteria of 1.1–1.6; coordinator cleanup/staging boundaries are covered by 2.1.
@@ -69,7 +71,8 @@ updated: 2026-12-06
 | 5.3 | Verification exercises | Isolated fault check, independent local assertions and opt-in live runbook | FR-024 | 5.1, 5.2 | S | done |
 | 6.1 | Accepted limits and follow-up | Use existing records for approved deferrals, revisit triggers and routing | FR-025 | — | S | done |
 | 6.2 | On-demand deferral summary | Document a read-only summary of recorded decisions, gaps and known triggers | FR-026 | 6.1 | S | done |
+| 7.1 | Task status and effort | Read-only task report and opt-in observations in existing task logs | FR-027 | — | S | done |
 | 8.1 | Reviewer permission audit | Accurate host permission guidance, shell side-effect restrictions, configuration fixtures and live runbook | FR-009 | — | S | done |
 
 ## Coverage Check
-All approved requirements map to 1.1–1.7, 2.1–2.4, 3.1–3.6, 4.1–4.3, 5.1–5.3, 6.1–6.2 or 8.1. Further work will be planned separately.
+All approved requirements map to 1.1–1.7, 2.1–2.4, 3.1–3.6, 4.1–4.3, 5.1–5.3, 6.1–6.2, 7.1 or 8.1. Further work will be planned separately.
