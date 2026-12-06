@@ -144,6 +144,8 @@ At `/next` entry and completion/parking/handoff, the main session also reconcile
 - `npx prd-harness status` — the same board and gaps from your terminal, computed by a script: instant, and uses no tokens.
 - `/security` — a full-project security audit; run it before each release.
 
+Ask the main session to summarize approved deferrals for a task or work package. The [deferral guide](.claude/harness/technical-debt.md#summarize-on-request) explains how to read the existing task Notes and approved TODOs, then flag missing limits or revisit conditions.
+
 ## The team
 
 | Agent | Does | Model |

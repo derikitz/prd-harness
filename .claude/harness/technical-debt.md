@@ -1,6 +1,6 @@
 # Accepted technical deferrals
 
-Read when an assigned task involves an explicit technical tradeoff the user has accepted, or when an existing deferral may need revisiting. Use the existing scope, decision and approval rules. Every active requirement and required check still applies.
+Read when recording or revisiting an accepted technical tradeoff, or when the user asks for a summary of existing deferrals. Use the existing scope, decision and approval rules. Every active requirement and required check still applies.
 
 ## Record the decision
 
@@ -28,3 +28,12 @@ When the user requests the follow-up, reuse any existing work item and link it t
 - If it changes approved behavior or scope, start with `/prd` and obtain confirmation before updating the WBS and tasks.
 
 Keep the original decision and link any follow-up from the current record without reopening a completed task. Use the equivalent skill names in Codex.
+
+## Summarize on request
+
+Ask the main session for a deferral summary, for example, “Read `.claude/harness/technical-debt.md` and summarize approved deferrals for the export tasks.” The summary is read-only and uses existing evidence. Keep routine status briefs and task runs focused on their usual scope.
+
+1. Use the requested task IDs or work packages, or the current task if the request refers to it. For a general project summary, look for accepted-compromise entries in task Notes, including completed tasks, and read **Pending / TODO** in `code-doc.md` if present. Reuse records already in context and follow relevant decision references. Keep the search to these records. Report the scope inspected and any limits on coverage.
+2. Include entries with recorded user approval, including older Notes or TODO entries when the record establishes approval. Use the original decision as the source when a TODO just mirrors a task entry. If approval for a candidate is unclear, mention it as unconfirmed only when useful. Keep suggestions and unresolved proposals outside the accepted list.
+3. For each accepted deferral, give the source, the known limit, the revisit condition and any recorded follow-up. Flag a missing, blank, unknown or vague limit or trigger explicitly. Say a trigger was met only when existing evidence establishes it, and cite that evidence. Mark a trigger as unassessed when the evidence is insufficient.
+4. If the inspected scope contains no approved deferrals, say so. Keep the result in the conversation. Leave files, decisions, task state and Git untouched. A recorded trigger can inform a later follow-up request.

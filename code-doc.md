@@ -103,6 +103,7 @@ The two preparers repeat the small installer invocation; snapshot/file-writing h
 | Item | Location | Purpose and connections |
 | --- | --- | --- |
 | Accepted technical deferrals | `.claude/harness/technical-debt.md` | Defines the task Notes and approved TODO format and routes evidence of a trigger through the existing bug, task or requirement workflow. Loaded on demand from workflow and scope guardrails. |
+| On-demand deferral summary | `.claude/harness/technical-debt.md` | Uses scoped task Notes and mapped TODOs to summarize accepted decisions, flag missing limits or triggers, and cite recorded evidence without changing files or task state. |
 
 ## Libraries Used
 - Node built-ins `fs`, `path`, `os`, `crypto`, `child_process`, `assert/strict` — fixture generation and assertions.
