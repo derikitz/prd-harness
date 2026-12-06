@@ -1,6 +1,6 @@
 ---
 title: Harness scenario checks
-version: 0.19
+version: 0.20
 status: approved
 updated: 2026-12-06
 ---
@@ -47,6 +47,8 @@ The coordinator increment makes the main session responsible for finishing task 
 
 | FR-018 | Review findings are supported by evidence and explain what to do. | Must | Confirm evidence including relevant dynamic references before claiming code is unused. Explain the concrete case, observable consequence, smallest practical fix and impact of deferring it. Separate required fixes from optional suggestions under existing verdict and severity rules. | approved |
 
+| FR-019 | Each specialist receives a compact handoff based on the existing task record. | Must | Carry the validated objective, scope, relevant paths, open findings and available verification context for the next role. Keep detailed evidence in existing task sections and identify missing evidence. Apply the handoff in `/next` and role runs without changing role boundaries or required checks. | approved |
+
 ## Non-Functional Requirements
 | ID | Category | Requirement | How it's measured | Status |
 |---|---|---|---|---|
@@ -77,3 +79,4 @@ Synthetic fixture data only. No credentials, real accounts, deployments or appli
 | 2026-12-06 | 0.17 | Add guidance for complete changes, root-cause fixes and preserved safeguards. | FR-016 |
 | 2026-12-06 | 0.18 | Guide reviewers to inspect connected behavior and state material workload assumptions. | FR-017 |
 | 2026-12-06 | 0.19 | Make review findings concrete, verified, actionable and explicit about whether they block. | FR-018 |
+| 2026-12-06 | 0.20 | Give each specialist a compact handoff from existing task records. | FR-019 |

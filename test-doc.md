@@ -21,6 +21,7 @@ Historical package checks are mostly manual. Automated suites cover local scenar
 ## Test Cases
 | Case | Covers (task / requirement) | Type | Location or steps | Last result |
 |---|---|---|---|---|
+| Compact role handoffs | T-4.1-a / FR-019 | Installation smoke and existing regressions | Inspect the installed handoff guide and delegation entry points. Run `node --test scripts/scenarios/decision-blocker.test.js scripts/scope-guardrails.test.js scripts/codex-agents.test.js`. | 2026-12-06: installed guidance verified for Claude, Codex and Cursor. All 50 tests passed. Live handoff size and repeated reads remain unmeasured. |
 | Actionable review findings | T-3.6-a / FR-018 | Installation smoke and regression | Compare the installed role instructions across Claude, Codex, and Cursor. Run all existing Node test suites under `scripts/`. | 2026-12-06 Installation matched and 202/202 tests passed. Live behavior unmeasured. |
 | Review context | T-3.5-a / FR-017 | Installation smoke and regression | Compare the installed role instructions across Claude, Codex, and Cursor. Run `node --test scripts/reviewer-permissions.test.js scripts/codex-agents.test.js`. | 2026-12-06 Installation matched and 12/12 tests passed. Live behavior unmeasured. |
 | Implementation completeness | T-3.4-a / FR-016 | Installation smoke and regression | Compare the installed role instructions across Claude, Codex, and Cursor. Run `node --test scripts/codex-agents.test.js scripts/skill-invocation.test.js`. | 2026-12-06 Installation matched and 19/19 tests passed. Live behavior unmeasured. |

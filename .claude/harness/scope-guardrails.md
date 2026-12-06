@@ -7,6 +7,16 @@ Read for `/next` and role delegation, handoff, fix/resume and pre-commit checks.
 - Pass each specialist the objective, In/Out boundaries, acceptance criteria, linked IDs, worktree/task paths and role's permitted actions. Reviewer remains read-only; tester writes tests, not application code; security retains its existing restricted sections. Allowed actions do not grant commit, publication, dependency, destructive-action or secret authorization. Necessary supporting files can change if their changes satisfy the same scope; this is not a rigid filename allowlist.
 - In Git, before the first edit, record **Scope base** under task Notes: the full main-checkout HEAD SHA from which the task branch starts. Ensure the task worktree contains no pre-existing unrelated changes; preserve/report any you find before proceeding. Keep this base through WIP commits, fix rounds and fresh role sessions; never replace it with task HEAD to hide prior changes. If resuming older work without a base, establish it from verified branch/main history and task logs before checking; unclear provenance blocks finalization. After the existing authorized merge of newer main into the task branch, record the synchronized main SHA and why the base changed, retaining the earlier value in the Log. Don't drop task-only changes from review or add unrelated main changes to the report.
 
+### Compact role handoff
+
+In `/next` and role runs, add the following to the validated brief before delegating or returning a fix to the engineer. Use the current task file and worktree paths already in the brief.
+
+- Name the receiving role and its immediate action. Point to the task's scope and acceptance criteria and briefly state which criteria this role needs to address.
+- List the relevant changed or affected paths and open findings. Include any known blocker or evidence gap relevant to the next role.
+- Give the relevant verification command and recorded result, or point to the exact task section that holds the details. Mark checks that have not run as pending. Keep complete commands, findings, and results in Notes, Tests, Security, Review, or Log as appropriate.
+
+Keep the prompt to the next action and the evidence it needs. The task record and actual diff remain the basis for scope and verification checks.
+
 ## While working
 - Implement only the brief. Record incidental bugs/refactors/features in Notes as suggestions; don't act on them or launch investigations for them.
 - If completing a criterion needs a scope change, stop that affected work and report the reason, proposed change, consequences and completed work to the main session. The main session obtains the necessary user decision and follows PRD → WBS → tasks and approval rules before further work. No self-approval by editing criteria/briefs; concrete implementation defects still follow ordinary fix rounds. Continue independent in-scope work only when safe and useful.
