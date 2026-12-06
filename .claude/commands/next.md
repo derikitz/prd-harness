@@ -9,10 +9,11 @@ Follow `.claude/harness/WORKFLOW.md`, and read `.claude/harness/parallel.md` for
 0. If the project has code but no `code-doc.md`, suggest running `/codedoc` first — otherwise every agent explores the codebase on its own.
    - Before claiming work, read `.claude/harness/finalization.md` and reconcile accumulated shared task/WBS/notes changes, including earlier runs' attributable leftovers. Do this even if no task is ready. Respect manual-commit overrides and preserve active-session/unknown work; a finished implementation may need a separate bookkeeping commit.
    - If this conversation already has an unfinished park/commit/cleanup for its previous task, read `.claude/harness/finalization.md` and resolve or explicitly hand off that owned step before picking another task. Don't sweep other sessions' work.
+   - When continuing interrupted or parked work, follow the resume brief in `.claude/harness/role-runs.md` once ownership is established under the rules below. Resume from the first unfinished action supported by the task record and current state.
 1. **Pick.** Run `node .claude/harness/board.js --json`.
    - An in-progress task with `nextRole` belongs to the role workflow, even when explicitly named. Report its next role and claim status; use the recovery procedure in `.claude/harness/role-runs.md` for an exhausted role session.
    - Tasks in `inProgress` belong to other sessions — never take them over. Mention them in one line.
-   - If `$ARGUMENTS` names a task in `tasks/doing/` or `tasks/review/` (e.g. its session crashed), resume it in its existing worktree: skip to the step matching its folder.
+   - If `$ARGUMENTS` names a task in `tasks/doing/` or `tasks/review/` (e.g. its session crashed), resume it in its existing worktree once ownership is confirmed. Use the resume brief to identify the first unfinished step.
    - Else if `$ARGUMENTS` names a task, use it — a task in `tasks/blocked/` too, which means the user has cleared its blocker. If a gap says it `changed in PRD`, stop and suggest `/tasks` first, so it isn't built to old criteria.
    - Else take the first task in `ready` — it's already in priority order, with partly done tasks (`partial`) ahead of new ones, and blocked tasks whose `blocked_by` task is now done included.
    - If nothing is ready, say so in one line (with any blocking gaps from `gaps`) and stop. Don't do anything else.

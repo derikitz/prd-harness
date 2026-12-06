@@ -2,7 +2,7 @@
 
 Follow WORKFLOW.md, the Commands overrides in local.md, and the numbered steps in `.claude/commands/next.md` referenced below. The main session manages the board and delegates only to the requested role. Accept either an optional `--limit=N` (positive whole number, default 2) or `--resume <task-id>`. Stop on unknown, incomplete or combined arguments before claiming anything. Process tasks sequentially.
 
-For `--resume <task-id>`, follow the recovery procedure below instead of queue selection and ordinary claiming in steps 1–2. Use the returned token and existing worktree, continue steps 3–4 for the named task only, then report and stop. If recovery fails, report the reason and stop.
+For `--resume <task-id>`, follow the recovery procedure below instead of queue selection and ordinary claiming in steps 1–2. Use the returned token and existing worktree, and apply steps 3–4 as needed for the first unfinished action on the named task only. Then report and stop. If recovery fails, report the reason and stop.
 
 1. Before queue selection, read finalization.md and reconcile attributable shared task/WBS/notes leftovers across runs, even for an empty queue. Preserve active-session/unknown changes and manual-commit overrides. From the main checkout run `node .claude/harness/board.js --json`. Take the first ID in `roleQueues` for this role. An empty queue ends the run. In a project without git, finish one task through all roles before building the next because changes share a directory.
    - For a new engineer task with `approval: required`, show its ID, scope and reason for approval. Ask whether to proceed with engineering for that task and stop at its handoff. Wait for explicit approval. On decline, stop with the task unclaimed. On approval, use `node .claude/harness/board.js role-claim engineer <id> --approved` for that exact task instead of the ordinary claim in step 2. If another session took it or its scope changed, stop and report. After this task's handoff or blocker, end the batch even if its limit allows more. Approval applies only to that task and leaves its required checks in place.
@@ -20,4 +20,16 @@ As each meaningful unit of work finishes, append `- YYYY-MM-DD — completed: <s
 
 ## Recovering an exhausted session
 
-An active claim stays visible under `inProgress` and is excluded from every role queue. The user can invoke the resume command shown by `/status` once the previous session has ended. Treat that explicit invocation as confirmation. From the main checkout run `node .claude/harness/board.js role-claim <role> <id> --resume` using the invoked role and supplied ID. This checks ownership and replaces the claim token. Inspect the task log, Progress, worktree, branch and merge state before continuing from the first unfinished step. If a reviewer already recorded PASS, finish the pending merge or cleanup without repeating the review or commit. A fresh engineer uses the recorded findings even when the original engineer agent is gone.
+An active claim stays visible under `inProgress` and is excluded from every role queue. The user can invoke the resume command shown by `/status` once the previous session has ended. Treat that explicit invocation as confirmation. From the main checkout run `node .claude/harness/board.js role-claim <role> <id> --resume` using the invoked role and supplied ID. This checks ownership and replaces the claim token. Use the resume brief below to locate the first unfinished step. If reviewer PASS and the unchanged reviewed work are confirmed, finish the pending merge or cleanup under the existing finalization rules. A fresh engineer uses the recorded findings even when the original engineer agent is gone.
+
+### Resume brief
+
+After confirming authority to resume, use the latest relevant Log and Progress entries, criteria and saved findings or results. Check them against the current task state and, in Git projects, the recorded worktree, branch, changes and any relevant merge or commit state. Use current evidence to resolve stale or conflicting notes. If an essential fact such as ownership, approval or completion cannot be established, surface the gap before taking the affected action.
+
+Keep the brief to three points:
+
+- Last completed action you can confirm, with a reference to the checkpoint or evidence.
+- Outstanding criteria, findings, required checks, or blockers that affect the next step.
+- The first unfinished action, who should take it, and any prerequisite it still needs.
+
+Reuse confirmed work and valid verification evidence, applying the existing scope and retest rules if the change differs from what was checked. For older tasks, derive the brief from Notes, criteria, tests and Log when Progress is absent. Pass the brief with the compact role handoff whenever delegation is needed. On interruption, update Progress and preserve earlier checkpoints in Log.

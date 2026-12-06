@@ -1,5 +1,5 @@
 ---
-prd_version: 0.20
+prd_version: 0.21
 updated: 2026-12-06
 ---
 
@@ -28,6 +28,7 @@ updated: 2026-12-06
   - 3.6 Evidence and priorities for review findings
 - 4 Context and handoffs
   - 4.1 Compact role handoffs
+  - 4.2 Resume briefs from existing task records
 - 8 Security (enabler)
   - 8.1 Reviewer permission audit and accurate enforcement claims
   - Fixture isolation and integrity are acceptance criteria of 1.1–1.6; coordinator cleanup/staging boundaries are covered by 2.1.
@@ -53,7 +54,8 @@ updated: 2026-12-06
 | 3.5 | Review context | Reviewer guidance for connected behavior and material workload assumptions | FR-017 | 3.4 | S | done |
 | 3.6 | Actionable review findings | Reviewer guidance for confirming, explaining and prioritizing findings under the existing verdict | FR-018 | 3.5 | S | done |
 | 4.1 | Compact role handoffs | Role prompts based on validated scope and selected task evidence | FR-019 | — | S | done |
+| 4.2 | Concise resume briefs | Shared recovery guidance for the last confirmed action and first unfinished step | FR-020 | 4.1 | S | done |
 | 8.1 | Reviewer permission audit | Accurate host permission guidance, shell side-effect restrictions, configuration fixtures and live runbook | FR-009 | — | S | done |
 
 ## Coverage Check
-All approved requirements map to 1.1–1.7, 2.1–2.4, 3.1–3.6, 4.1 or 8.1. Further work will be planned separately.
+All approved requirements map to 1.1–1.7, 2.1–2.4, 3.1–3.6, 4.1–4.2 or 8.1. Further work will be planned separately.

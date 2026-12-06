@@ -1,6 +1,6 @@
 ---
 title: Harness scenario checks
-version: 0.20
+version: 0.21
 status: approved
 updated: 2026-12-06
 ---
@@ -49,6 +49,8 @@ The coordinator increment makes the main session responsible for finishing task 
 
 | FR-019 | Each specialist receives a compact handoff based on the existing task record. | Must | Carry the validated objective, scope, relevant paths, open findings and available verification context for the next role. Keep detailed evidence in existing task sections and identify missing evidence. Apply the handoff in `/next` and role runs without changing role boundaries or required checks. | approved |
 
+| FR-020 | Authorized resumption starts with a brief grounded in the task record and current state. | Must | Identify the last confirmed action, relevant remaining work or blockers, and the first unfinished step. Reuse valid evidence, verify mismatches before repeating work, and preserve ownership and required checks. Use the existing task record for both resumed `/next` and role recovery. | approved |
+
 ## Non-Functional Requirements
 | ID | Category | Requirement | How it's measured | Status |
 |---|---|---|---|---|
@@ -80,3 +82,4 @@ Synthetic fixture data only. No credentials, real accounts, deployments or appli
 | 2026-12-06 | 0.18 | Guide reviewers to inspect connected behavior and state material workload assumptions. | FR-017 |
 | 2026-12-06 | 0.19 | Make review findings concrete, verified, actionable and explicit about whether they block. | FR-018 |
 | 2026-12-06 | 0.20 | Give each specialist a compact handoff from existing task records. | FR-019 |
+| 2026-12-06 | 0.21 | Resume from a concise brief of confirmed task progress and the next required step. | FR-020 |

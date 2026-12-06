@@ -86,6 +86,7 @@ The two preparers repeat the small installer invocation; snapshot/file-writing h
 | Review context | `.claude/agents/reviewer.md` | Directs the reviewer to examine affected callers and data flows, and to state material operating assumptions without broadening the review. |
 | Actionable review findings | `.claude/agents/reviewer.md` | Guides the reviewer to verify evidence, describe concrete failure cases and fixes, and separate required fixes from suggestions under the existing verdict. |
 | Compact role handoff | `.claude/harness/scope-guardrails.md` | Extends the validated brief with the next action and relevant paths, findings and verification evidence. Both `/next` and role runs use it and keep detailed evidence in existing task sections. |
+| Resume brief | `.claude/harness/role-runs.md` | Uses the existing task record and verified current state to identify the last completed action, remaining checks or blockers, and the next step for `/next` and role recovery. |
 
 ## Libraries Used
 - Node built-ins `fs`, `path`, `os`, `crypto`, `child_process`, `assert/strict` — fixture generation and assertions.
