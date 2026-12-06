@@ -98,6 +98,12 @@ The two preparers repeat the small installer invocation; snapshot/file-writing h
 | Verification coverage and order | `.claude/agents/tester.md`, `.claude/agents/reviewer.md` | Applies focused-first execution, coverage rationale and material-gap reporting to existing task evidence. Generated roles inherit the same instructions. |
 | Verification exercises | `scripts/scenarios/verification-mutation.js`, `scripts/scenarios/verification-gates.test.js`, `scenarios/verification/README.md` | Runs a targeted test unchanged and with a deliberate fault in a temporary copy. The independent Git fixture combines scope and freshness checks. The runbook reuses existing fixtures for opt-in checks that need observation of role actions. |
 
+## Technical debt
+
+| Item | Location | Purpose and connections |
+| --- | --- | --- |
+| Accepted technical deferrals | `.claude/harness/technical-debt.md` | Defines the task Notes and approved TODO format and routes evidence of a trigger through the existing bug, task or requirement workflow. Loaded on demand from workflow and scope guardrails. |
+
 ## Libraries Used
 - Node built-ins `fs`, `path`, `os`, `crypto`, `child_process`, `assert/strict` — fixture generation and assertions.
 - Node built-in `node:test` — scenario checker regression cases.

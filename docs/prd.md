@@ -1,6 +1,6 @@
 ---
 title: Harness scenario checks
-version: 0.25
+version: 0.26
 status: approved
 updated: 2026-12-06
 ---
@@ -56,6 +56,7 @@ The coordinator increment makes the main session responsible for finishing task 
 | FR-022 | Verification evidence identifies the state that was checked. | Must | Record the command, result and tested revision or an explicit file fingerprint. Detect changes to covered working files, preserve historical evidence, and rerun affected required checks when evidence is stale or incomplete. Support local read-only comparison without Git. | approved |
 | FR-023 | Task verification explains coverage and starts with focused checks. | Must | Record which criteria and relevant regressions each selected check covers and any material gaps. Run focused checks before the broader checks required by the project and task risk, honoring required prerequisites. Missing required checks prevent PASS. | approved |
 | FR-024 | Maintainers can exercise verification failure modes independently. | Must | Demonstrate a focused check detecting a deliberately weakened implementation in a disposable copy. Assert scope and evidence failures locally and provide opt-in synthetic live procedures for interruption, missing decisions, scope drift, unauthorized commits and premature PASS. Report local and live results separately. | approved |
+| FR-025 | Approved technical deferrals have a known limit and a revisit condition. | Must | Record user confirmation, the accepted limit and an observable trigger in existing task Notes or Pending / TODO. Preserve the decision while it applies. When evidence warrants revisiting it, route the follow-up through the existing bug, task or requirement workflow and retain the original decision. | approved |
 
 ## Non-Functional Requirements
 | ID | Category | Requirement | How it's measured | Status |
@@ -93,3 +94,4 @@ Synthetic fixture data only. No credentials, real accounts, deployments or appli
 | 2026-12-06 | 0.23 | Tie verification evidence to the revision or working files it checked. | FR-022 |
 | 2026-12-06 | 0.24 | Explain verification coverage and run focused checks first. | FR-023 |
 | 2026-12-06 | 0.25 | Add independent local and opt-in live verification exercises. | FR-024 |
+| 2026-12-06 | 0.26 | Record approved technical deferrals and route follow-up when conditions change. | FR-025 |
