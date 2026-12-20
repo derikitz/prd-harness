@@ -292,11 +292,12 @@ for (const host of ['claude','codex','cursor']) {
   });
 }
 
-test('a project in a subfolder of the repository resolves and stages tracked task moves', () => {
+for (const fullName of ['false', 'true']) test(`a project in a subfolder of the repository resolves and stages tracked task moves (grep.fullName=${fullName})`, () => {
   const top = path.join(root, `case-${++counter}`);
   const dir = path.join(top, 'app');
   fs.mkdirSync(top);
   git(top, ['init', '-q']);
+  git(top, ['config', 'grep.fullName', fullName]);
   for (const status of ['todo','doing','review','done','blocked']) fs.mkdirSync(path.join(dir, 'tasks', status), {recursive:true});
   fs.writeFileSync(path.join(dir, 'tasks/todo', NAME), task(ID, 'todo'));
   git(top, ['--literal-pathspecs', 'add', '--', `app/tasks/todo/${NAME}`]);

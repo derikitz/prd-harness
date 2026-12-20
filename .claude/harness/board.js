@@ -321,7 +321,8 @@ function gitCommonDir(dir) {
 // Grep narrows the blob reads; frontmatter identity excludes incidental mentions and ID prefixes.
 function trackedTaskPaths(dir, id, revision = '') {
   const pattern = `^id:[[:space:]]*${id.replace(/\./g, '\\.')}([[:space:]]|$)`;
-  const args = ['grep', '--no-color', '-l', '-z', '-E', '-e', pattern];
+  // --no-full-name: grep.fullName=true would print repository-root paths, which the filter below drops.
+  const args = ['grep', '--no-color', '--no-full-name', '-l', '-z', '-E', '-e', pattern];
   args.push(...(revision ? [revision] : ['--cached']), '--', ...STATUSES.map(status => `tasks/${status}`));
   let output;
   try {
