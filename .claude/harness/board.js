@@ -337,8 +337,9 @@ function trackedTaskPaths(dir, id, revision = '') {
     const rel = value.slice(prefix.length);
     const parts = rel.split('/');
     if (parts.length !== 3 || parts[0] !== 'tasks' || !STATUSES.includes(parts[1]) || !parts[2].endsWith('.md')) continue;
+    // './' keeps the lookup relative to dir, which may be a subfolder of the repository (monorepo).
     // git() trims output; blob frontmatter must retain its original leading bytes.
-    const text = execFileSync('git', ['--no-pager', 'show', revision ? `${revision}:${rel}` : `:${rel}`], {
+    const text = execFileSync('git', ['--no-pager', 'show', revision ? `${revision}:./${rel}` : `:./${rel}`], {
       cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
     });
     if (parseFrontmatter(text)?.id === id) found.push(rel);

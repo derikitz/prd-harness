@@ -291,3 +291,22 @@ for (const host of ['claude','codex','cursor']) {
     assert.equal(result.currentPath, `tasks/todo/${NAME}`);
   });
 }
+
+test('a project in a subfolder of the repository resolves and stages tracked task moves', () => {
+  const top = path.join(root, `case-${++counter}`);
+  const dir = path.join(top, 'app');
+  fs.mkdirSync(top);
+  git(top, ['init', '-q']);
+  for (const status of ['todo','doing','review','done','blocked']) fs.mkdirSync(path.join(dir, 'tasks', status), {recursive:true});
+  fs.writeFileSync(path.join(dir, 'tasks/todo', NAME), task(ID, 'todo'));
+  git(top, ['--literal-pathspecs', 'add', '--', `app/tasks/todo/${NAME}`]);
+  git(top, ['commit', '-qm', 'fixture baseline']);
+  move(dir, 'todo', 'done');
+  const plan = taskPaths(dir, ID);
+  assert.equal(plan.currentPath, `tasks/done/${NAME}`);
+  assert.deepEqual(plan.updateTracked, [`tasks/todo/${NAME}`]);
+  assert.deepEqual(plan.trackedAtHead, [`tasks/todo/${NAME}`]);
+  stage(dir, plan);
+  const staged = git(top, ['diff', '--cached', '--no-renames', '--name-status']).split('\n').sort();
+  assert.deepEqual(staged, [`A\tapp/tasks/done/${NAME}`, `D\tapp/tasks/todo/${NAME}`]);
+});
