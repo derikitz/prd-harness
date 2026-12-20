@@ -1,5 +1,6 @@
 // Read-only path/report comparison. Scope reasoning and content review remain with the coordinator/reviewer.
-// Usage (from the task worktree root): node <harness>/scope-check.js <task id> <base SHA> <external report.json>
+// Usage (from the task worktree or a project folder in it): node <harness>/scope-check.js <task id> <base SHA> <external report.json>
+// Compares the whole repository; report paths are relative to the repository root, not the project folder.
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
@@ -24,7 +25,8 @@ function checkScope(dir, task, base, report) {
     if (reported.has(entry.path)) throw new Error(`Duplicate reported path: ${entry.path}`);
     reported.add(entry.path);
   }
-  if (git(dir, ['rev-parse', '--show-prefix']).trim()) throw new Error('Run scope-check from the task worktree root');
+  // Compare from the repository root so a project in a subfolder (monorepo) cannot hide changes outside it.
+  dir = git(dir, ['rev-parse', '--show-toplevel']).trim();
   const head = git(dir, ['rev-parse', '--verify', 'HEAD']).trim();
   git(dir, ['cat-file', '-e', `${base}^{commit}`]);
   try {

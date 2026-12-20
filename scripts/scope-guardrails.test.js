@@ -137,16 +137,38 @@ test('successful and failed checks preserve the index and every fixture file', (
   assert.equal(git(dir, ['rev-parse', 'HEAD']), beforeHead);
 });
 
-test('missing Git history and invocation below repository root fail rather than claiming coverage', () => {
+test('missing Git history fails rather than claiming coverage', () => {
   const noGit = path.join(root, `no-git-${++counter}`);
   fs.mkdirSync(noGit);
   assert.throws(() => checkScope(noGit, ID, 'a'.repeat(40), []));
   git(noGit, ['init', '-q']);
   assert.throws(() => checkScope(noGit, ID, 'a'.repeat(40), []));
-  const {dir, base} = repo();
-  const nested = path.join(dir, 'nested');
-  fs.mkdirSync(nested);
-  assert.throws(() => checkScope(nested, ID, base, []), /worktree root/);
+});
+
+test('a project in a subfolder is checked against the whole repository with repository-relative paths', () => {
+  const {dir} = repo();
+  const app = path.join(dir, 'app');
+  fs.mkdirSync(app);
+  fs.writeFileSync(path.join(app, 'main.js'), 'original\n');
+  git(dir, ['add', '--', 'app/main.js']);
+  git(dir, ['commit', '-qm', 'add app']);
+  const base = git(dir, ['rev-parse', 'HEAD']);
+  fs.writeFileSync(path.join(app, 'main.js'), 'task change\n');
+  fs.writeFileSync(path.join(app, 'new.js'), 'untracked in project\n');
+  fs.writeFileSync(path.join(dir, 'app.js'), 'change outside the project\n');
+  fs.writeFileSync(path.join(dir, 'root-new.md'), 'untracked outside the project\n');
+  const expected = ['app.js','app/main.js','app/new.js','root-new.md'];
+  const result = checkScope(app, ID, base, report(expected));
+  assert.deepEqual(result.changed, expected);
+  assert.equal(result.pathsMatch, true);
+  const external = path.join(root, `report-${++counter}.json`);
+  fs.writeFileSync(external, JSON.stringify(report(['app/main.js','app/new.js'])));
+  const run = spawnSync(process.execPath, [script,ID,base,external], {cwd:app, encoding:'utf8'});
+  assert.equal(run.status, 1, run.stderr);
+  assert.deepEqual(JSON.parse(run.stdout).unreported, ['app.js','root-new.md']);
+  fs.writeFileSync(path.join(app, 'internal.json'), '[]');
+  const internal = spawnSync(process.execPath, [script,ID,base,'internal.json'], {cwd:app, encoding:'utf8'});
+  assert.ok(internal.stderr.includes('outside the task worktree'), internal.stderr);
 });
 
 test('CLI returns JSON/nonzero discrepancies, rejects internal or malformed reports and never stages', () => {
